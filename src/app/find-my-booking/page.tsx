@@ -19,11 +19,11 @@ export default function FindMyBookingPage() {
   return (
     <div id="top">
       <Nav />
-      <section className="flex h-[860px]">
-        <div className="relative h-[860px] w-1/2 shrink-0">
+      <section className="flex min-h-[clamp(600px,calc(100svh-76px),860px)]">
+        <div className="relative w-1/2 shrink-0">
           <Image src="/images/find-corridor.jpg" alt="A sunlit corridor with plants at Marigold House" fill sizes="50vw" className="object-cover" preload />
         </div>
-        <div className="flex min-w-0 flex-1 flex-col gap-[28px] px-[96px] py-[120px]">
+        <div className="flex min-w-0 flex-1 flex-col gap-[28px] px-[96px] py-[clamp(48px,8svh,120px)]">
           <p className="t-label text-text-secondary">(01) Manage your stay</p>
           <h1 className="t-h1 text-text">
             Find your

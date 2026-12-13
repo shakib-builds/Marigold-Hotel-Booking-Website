@@ -5,7 +5,11 @@ import { Button } from "./Button";
 
 type Link_ = { label: string; href: string };
 
-/** Figma "01 — Hero" used by Experiences and Offers: 720 photo, gradient, content bottom-left. */
+/**
+ * Figma "01 — Hero" used by Experiences, Offers, Our story and 404: photo, gradient,
+ * content bottom-left. 720 tall in Figma; on shorter windows it shrinks so the whole
+ * photo fits on screen below the nav (min 520).
+ */
 export function PageHero({
   image,
   alt,
@@ -29,10 +33,10 @@ export function PageHero({
   secondary: Link_;
 }) {
   return (
-    <section className="relative h-[720px] overflow-hidden">
+    <section className="relative h-[clamp(520px,calc(100svh-76px),720px)] overflow-hidden">
       <Image src={image} alt={alt} fill sizes="1440px" className="object-cover" preload />
       <div className="absolute inset-0 bg-gradient-to-b from-[#0f0d0a0d] via-[#0f0d0a26] via-40% to-[#0f0d0acc]" />
-      <div className="absolute bottom-[72px] left-[48px] flex flex-col items-start gap-[20px]">
+      <div className="absolute bottom-[clamp(40px,8svh,72px)] left-[48px] flex flex-col items-start gap-[20px]">
         <Breadcrumb className="text-on-dark" items={crumbs} />
         <p className="t-label whitespace-pre uppercase text-on-dark">{label}</p>
         <h1 className="t-display whitespace-nowrap text-on-dark">

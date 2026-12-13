@@ -48,7 +48,7 @@ export function LegalTabs() {
   return (
     <>
       {/* 01 — Page Header */}
-      <section className="flex flex-col gap-[40px] px-[48px] pb-[56px] pt-[72px]">
+      <section className="flex flex-col gap-[20px] px-[48px] pb-[24px] pt-[32px]">
         <Breadcrumb items={[{ label: "Home", href: routes.home }, { label: doc.tab }]} />
         <div className="flex items-end justify-between">
           <h1 className="t-h1 whitespace-nowrap text-text">
@@ -76,7 +76,7 @@ export function LegalTabs() {
       </nav>
 
       {/* 03 — Content */}
-      <section className="flex items-start gap-[clamp(48px,8.333vw,120px)] px-[48px] pb-[140px] pt-[72px] print:p-0">
+      <section className="flex items-start gap-[clamp(48px,8.333vw,120px)] px-[48px] pb-[140px] pt-[32px] print:p-0">
         <nav aria-label="On this page" className="print:hidden sticky top-[24px] flex w-[clamp(220px,20.83vw,300px)] shrink-0 flex-col">
           <p className="t-label uppercase text-text-secondary">On this page</p>
           <div className="h-[16px]" />

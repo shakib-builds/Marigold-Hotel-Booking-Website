@@ -26,7 +26,7 @@ export default function ContactPage() {
       <Nav />
 
       {/* 01 — Page Header */}
-      <section className="flex flex-col gap-[40px] px-[48px] pb-[56px] pt-[72px]">
+      <section className="flex flex-col gap-[20px] px-[48px] pb-[24px] pt-[32px]">
         <Breadcrumb items={[{ label: "Home", href: routes.home }, { label: "Contact" }]} />
         <div className="flex items-end justify-between">
           <h1 className="t-h1 whitespace-nowrap text-text">
@@ -39,7 +39,7 @@ export default function ContactPage() {
       </section>
 
       {/* 02 — Contact & form */}
-      <section className="flex items-start gap-[96px] px-[48px] pb-[140px] pt-[56px]">
+      <section className="flex items-start gap-[96px] px-[48px] pb-[140px] pt-[32px]">
         <div className="flex min-w-0 flex-1 flex-col gap-[40px]">
           <div className="flex flex-col gap-[20px]">
             <SectionHeading h={{ label: "(01) Reach us", title: ["We’re here", "day and night"] }} />
