@@ -28,7 +28,7 @@ export function BookingSummary({
   const rateNote = s.flexible ? `${rate.id === "pool-club" ? "Pool Club stay" : "Breakfast included"} · Free cancellation` : "Room only · Non-refundable";
 
   return (
-    <div className="w-[400px] overflow-hidden rounded-[8px] border border-line bg-surface">
+    <div className="w-full overflow-hidden rounded-[8px] border border-line bg-surface">
       <div className="relative h-[170px]">
         <Image src={image ?? s.room.image} alt="" fill sizes="400px" className="object-cover" loading="eager" />
       </div>

@@ -75,14 +75,15 @@
    ------------------------------------------------------------------ */
 @utility t-display {
   font-family: var(--font-serif);
-  font-size: 112px;
-  line-height: 104px;
+  /* Fluid between 1024px and 1440px wide; exactly the Figma size at 1440. */
+  font-size: clamp(84px, 7.778vw, 112px);
+  line-height: 0.9286;
   letter-spacing: -3px;
 }
 @utility t-h1 {
   font-family: var(--font-serif);
-  font-size: 88px;
-  line-height: 88px;
+  font-size: clamp(66px, 6.111vw, 88px);
+  line-height: 1;
   letter-spacing: -2px;
 }
 @utility t-numeral {
@@ -93,14 +94,14 @@
 }
 @utility t-h2 {
   font-family: var(--font-serif);
-  font-size: 64px;
-  line-height: 66px;
+  font-size: clamp(50px, 4.444vw, 64px);
+  line-height: 1.03125;
   letter-spacing: -1.5px;
 }
 @utility t-h3 {
   font-family: var(--font-serif);
-  font-size: 48px;
-  line-height: 52px;
+  font-size: clamp(40px, 3.333vw, 48px);
+  line-height: 1.0833;
   letter-spacing: -1px;
 }
 @utility t-h4 {
@@ -123,8 +124,8 @@
 }
 @utility t-tile-title {
   font-family: var(--font-serif);
-  font-size: 44px;
-  line-height: 48px;
+  font-size: clamp(34px, 3.056vw, 44px);
+  line-height: 1.0909;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -205,7 +206,7 @@
 }
 
 html {
-  min-width: 1440px;
+  min-width: 1024px;
   scroll-behavior: smooth;
 }
 
@@ -219,4 +220,25 @@ body {
 /* Figma "text-box-trim: cap / alphabetic" (hero monogram) */
 @utility trim-cap {
   text-box: trim-both cap alphabetic;
+}
+
+/*
+ * Keyboard focus: a visible ring on every link, button and field reached with Tab.
+ * currentColor keeps it charcoal on light sections and white on dark ones and photos.
+ * :where() has no specificity, so components with their own focus style keep it.
+ */
+@layer base {
+  :where(a, button, summary, [tabindex], [role="gridcell"]):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/*
+ * Grey text on the blush surface: #6e737a is only 3.95:1 there. A darker grey
+ * (#5f646b, 4.9:1) meets WCAG AA for normal text. White sections keep Figma's grey.
+ */
+.bg-surface-accent {
+  --text-secondary: #5f646b;
 }

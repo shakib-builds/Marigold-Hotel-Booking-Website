@@ -44,7 +44,7 @@ export default function ConfirmedPage() {
 
   return (
     <>
-      <div className="flex w-[880px] flex-col gap-[48px]">
+      <div className="flex min-w-0 max-w-[880px] flex-1 flex-col gap-[48px]">
         <div className="flex flex-col gap-[16px]">
           <p className="flex items-center gap-[10px] t-label text-text-accent">
             <span className="flex size-[24px] items-center justify-center rounded-full bg-action">
@@ -165,7 +165,7 @@ export default function ConfirmedPage() {
         </section>
       </div>
 
-      <aside className="sticky top-[24px] flex w-[400px] flex-col gap-[24px]">
+      <aside className="sticky top-[24px] flex w-[clamp(320px,27.8vw,400px)] shrink-0 flex-col gap-[24px]">
         <BookingSummary booking={b} paid={`${paidWith(b)}  ·  Taxes included`} image={b.room === "sea-view-room" ? "/images/confirmed-room.jpg" : undefined} />
         <div className="flex flex-col gap-[12px] rounded-[8px] border border-line bg-surface p-[24px]">
           <p className="t-label text-text-secondary">Need help?</p>

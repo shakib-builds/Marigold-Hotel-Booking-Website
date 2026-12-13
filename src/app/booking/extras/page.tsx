@@ -33,7 +33,7 @@ export default function ExtrasPage() {
 
   return (
     <>
-      <div className="flex w-[880px] flex-col gap-[40px]">
+      <div className="flex min-w-0 max-w-[880px] flex-1 flex-col gap-[40px]">
         <div className="flex flex-col gap-[16px]">
           <BackLink href={`${routes.room(booking.room)}#stay-planner`}>Back to room</BackLink>
           <StepTitle lead="Make it " accent="yours" />
@@ -61,7 +61,7 @@ export default function ExtrasPage() {
         </Link>
       </div>
 
-      <aside className="sticky top-[24px]">
+      <aside className="sticky top-[24px] w-[clamp(320px,27.8vw,400px)] shrink-0">
         <BookingSummary booking={booking} action={<Button href={routes.booking.details} className="w-full">Continue to your details</Button>} />
       </aside>
     </>

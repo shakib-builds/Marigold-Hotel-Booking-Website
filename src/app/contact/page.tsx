@@ -9,7 +9,7 @@ import { routes } from "@/lib/routes";
 export const metadata: Metadata = { title: "Contact — Marigold House" };
 
 const reach = [
-  { label: "Front desk", value: "+45 49 00 00 00  ·  24 hours", href: "tel:+4549000000" },
+  { label: "Front desk", value: "+45\u00a049\u00a000\u00a000\u00a000  ·  24 hours", href: "tel:+4549000000" },
   { label: "Email", value: "stay@marigoldhouse.dk", href: "mailto:stay@marigoldhouse.dk" },
   { label: "Reservations", value: "Mon–Fri 08:00–20:00, Sat–Sun 09:00–17:00" },
   { label: "Events", value: "events@marigoldhouse.dk", href: "mailto:events@marigoldhouse.dk" },
@@ -46,7 +46,7 @@ export default function ContactPage() {
           <dl className="t-body-s">
             {reach.map((r) => (
               <div key={r.label} className="flex items-start border-t border-line py-[18px]">
-                <dt className="w-[180px] shrink-0 text-text-secondary">{r.label}</dt>
+                <dt className="w-[clamp(110px,12.5vw,180px)] shrink-0 text-text-secondary">{r.label}</dt>
                 <dd className="min-w-0 flex-1 whitespace-pre-wrap text-text">
                   {r.href ? (
                     <a href={r.href} className="hover:opacity-70">

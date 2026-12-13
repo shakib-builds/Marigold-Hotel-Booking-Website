@@ -78,7 +78,7 @@ export default function ReviewPage() {
 
   return (
     <>
-      <form id="pay-form" noValidate onSubmit={submit} className="flex w-[880px] flex-col gap-[48px]">
+      <form id="pay-form" noValidate onSubmit={submit} className="flex min-w-0 max-w-[880px] flex-1 flex-col gap-[48px]">
         <div className="flex flex-col gap-[16px]">
           <BackLink href={routes.booking.details}>Back to your details</BackLink>
           <StepTitle lead="Review & " accent="pay" />
@@ -207,7 +207,7 @@ export default function ReviewPage() {
         </div>
       </form>
 
-      <aside className="sticky top-[24px]">
+      <aside className="sticky top-[24px] w-[clamp(320px,27.8vw,400px)] shrink-0">
         <BookingSummary booking={booking} />
       </aside>
     </>

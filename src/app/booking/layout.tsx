@@ -9,7 +9,7 @@ export default function BookingLayout({ children }: { children: React.ReactNode 
   return (
     <BookingProvider>
       <BookingHeader />
-      <main className="flex items-start gap-[64px] px-[48px] pb-[120px] pt-[48px]">{children}</main>
+      <main className="flex items-start gap-[clamp(32px,4.444vw,64px)] px-[48px] pb-[120px] pt-[48px]">{children}</main>
       <MiniFooter />
     </BookingProvider>
   );

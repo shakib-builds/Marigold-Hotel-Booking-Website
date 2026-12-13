@@ -39,7 +39,7 @@ function Hero() {
         <Nav variant="dark" />
       </div>
 
-      <div className="absolute left-[48px] top-[435px] flex w-[1344px] flex-col items-center gap-[24px] text-on-dark">
+      <div className="absolute inset-x-[48px] top-[435px] flex flex-col items-center gap-[24px] text-on-dark">
         <div className="flex flex-col items-center gap-[16px]">
           <p className="trim-cap font-serif text-[160px] leading-[1.1]">M</p>
           <div className="flex flex-col items-center gap-[8px]">
@@ -92,11 +92,11 @@ function Intro() {
         </div>
       </div>
       <div className="relative h-[560px] w-full shrink-0 overflow-hidden">
-        <div className="absolute left-0 top-0 h-[640px] w-[720px]">
-          <Image src="/images/intro-balcony.jpg" alt="A guest resting on a balcony above the sea" fill sizes="720px" className="object-cover" />
+        <div className="absolute left-0 top-0 h-[640px] w-1/2">
+          <Image src="/images/intro-balcony.jpg" alt="A guest resting on a balcony above the sea" fill sizes="50vw" className="object-cover" />
         </div>
-        <div className="absolute left-[720px] top-0 h-[640px] w-[720px]">
-          <Image src="/images/intro-sea-from-room.jpg" alt="The sea seen from a terrace table" fill sizes="720px" className="object-cover" />
+        <div className="absolute left-1/2 top-0 h-[640px] w-1/2">
+          <Image src="/images/intro-sea-from-room.jpg" alt="The sea seen from a terrace table" fill sizes="50vw" className="object-cover" />
         </div>
       </div>
     </section>
@@ -120,10 +120,10 @@ function Tile({ t }: { t: (typeof tiles)[number] }) {
       <Image src={t.img} alt={t.title} fill sizes={t.fixed ? "776px" : "548px"} className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
       <div className="absolute inset-0 bg-gradient-to-b from-[#00000014] via-[#00000038] via-50% to-[#00000099]" />
       <div
-        className="absolute bottom-[24px] left-1/2 flex -translate-x-1/2 flex-col items-center"
+        className="absolute bottom-[24px] left-1/2 flex w-[calc(100%-32px)] -translate-x-1/2 flex-col items-center"
         style={{ gap: t.gap ?? 24 }}
       >
-        <p className="t-tile-title whitespace-nowrap text-center text-on-dark">{t.title}</p>
+        <p className="t-tile-title text-balance text-center text-on-dark">{t.title}</p>
         <span className="flex flex-col items-center gap-[12px]">
           <span className="t-link-caps text-on-dark">{t.link}</span>
           <span className="h-px w-full bg-surface" />
@@ -220,8 +220,8 @@ const panels: Panel[] = [
 
 function ExperiencePanel({ p }: { p: Panel }) {
   const image = (
-    <div className="relative h-full w-[720px] shrink-0 overflow-hidden">
-      <Image src={p.img} alt="" fill sizes="720px" className="object-cover" />
+    <div className="relative h-full w-1/2 shrink-0 overflow-hidden">
+      <Image src={p.img} alt="" fill sizes="50vw" className="object-cover" />
       <div
         className={`absolute h-[360px] w-[288px] shadow-[0px_16px_40px_0px_#0000002e] ${p.insetPos.left === "center" ? "left-1/2 -translate-x-1/2" : ""}`}
         style={{ top: p.insetPos.top, ...(p.insetPos.left !== "center" ? { left: p.insetPos.left } : {}) }}

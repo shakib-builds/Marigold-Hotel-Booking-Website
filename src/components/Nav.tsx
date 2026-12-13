@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCallback, useState } from "react";
 import { createPortal } from "react-dom";
 import { MenuOverlay } from "./MenuOverlay";
@@ -16,6 +17,21 @@ type NavProps = {
  * 1440×76, left group at x48 gap 44, centred "M" monogram,
  * right group ending 56px before the 248px blush "Book now" block.
  */
+/** A nav link that marks the section you are in (aria-current + underline). */
+function NavLink({ href, className = "", children }: { href: string; className?: string; children: React.ReactNode }) {
+  const pathname = usePathname();
+  const current = pathname === href || pathname.startsWith(`${href}/`);
+  return (
+    <Link
+      href={href}
+      aria-current={current ? "page" : undefined}
+      className={`underline-offset-[6px] hover:opacity-70 aria-[current=page]:underline aria-[current=page]:decoration-1 ${className}`}
+    >
+      {children}
+    </Link>
+  );
+}
+
 export function Nav({ variant = "light" }: NavProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
@@ -38,13 +54,12 @@ export function Nav({ variant = "light" }: NavProps) {
         >
           Menu
         </button>
-        {!dark && <span>EN</span>}
-        <Link href={routes.rooms} className="hover:opacity-70">
-          Rooms &amp; Suites
-        </Link>
-        <Link href={routes.wellness} className="hover:opacity-70">
+        {!dark && <span className="max-xl:hidden">EN</span>}
+        <NavLink href={routes.rooms}>Rooms &amp; Suites</NavLink>
+        {/* Below 1280px wide, Wellness and Meetings move to the Menu so nothing overlaps the monogram. */}
+        <NavLink href={routes.wellness} className="max-xl:hidden">
           Wellness
-        </Link>
+        </NavLink>
       </div>
 
       <Link
@@ -59,22 +74,18 @@ export function Nav({ variant = "light" }: NavProps) {
 
       <nav
         aria-label="Secondary"
-        className={`absolute top-[30px] flex items-center gap-[44px] t-nav ${fg} ${dark ? "right-[308px]" : "right-[304px]"}`}
+        className={`absolute top-[30px] flex items-center gap-[44px] t-nav ${fg} ${dark ? "right-[calc(clamp(180px,17.22vw,248px)+60px)]" : "right-[calc(clamp(180px,17.22vw,248px)+56px)]"}`}
       >
-        <Link href={routes.dining} className="hover:opacity-70">
-          Dining
-        </Link>
-        <Link href={routes.meetings} className="hover:opacity-70">
+        <NavLink href={routes.dining}>Dining</NavLink>
+        <NavLink href={routes.meetings} className="max-xl:hidden">
           Meetings
-        </Link>
-        <Link href={routes.contact} className="hover:opacity-70">
-          Contact
-        </Link>
+        </NavLink>
+        <NavLink href={routes.contact}>Contact</NavLink>
       </nav>
 
       <Link
         href={routes.rooms}
-        className="absolute right-0 top-0 flex h-[76px] w-[248px] items-center justify-center bg-surface-accent t-nav text-text hover:bg-[#e9dfd9]"
+        className="absolute right-0 top-0 flex h-[76px] w-[clamp(180px,17.22vw,248px)] items-center justify-center bg-surface-accent t-nav text-text hover:bg-[#e9dfd9]"
       >
         Book now
       </Link>

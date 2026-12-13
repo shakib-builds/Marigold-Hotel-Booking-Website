@@ -47,8 +47,8 @@ export function TestimonialCarousel() {
 
   return (
     <div className="flex w-full items-start justify-between border-t border-line-on-dark pt-[64px]">
-      <figure className="flex flex-col gap-[40px]" aria-live="polite">
-        <blockquote className="t-quote h-[150px] w-[920px] text-on-dark">{q.text}</blockquote>
+      <figure className="flex min-w-0 flex-col gap-[40px]" aria-live="polite">
+        <blockquote className="t-quote h-[150px] max-w-[920px] text-on-dark">{q.text}</blockquote>
         <figcaption className="flex items-center gap-[14px]">
           <span className="relative flex size-[44px] items-center justify-center overflow-hidden rounded-full bg-[#2c3238] t-caption text-on-dark">
             {q.avatar ? <Image src={q.avatar} alt="" fill sizes="44px" className="object-cover" /> : q.initials}
@@ -60,7 +60,7 @@ export function TestimonialCarousel() {
         </figcaption>
       </figure>
 
-      <div className="flex flex-col items-end gap-[20px]">
+      <div className="flex shrink-0 flex-col items-end gap-[20px]">
         <p className="t-label text-on-dark-muted">
           {pad(i + 1)} / {pad(quotes.length)}
         </p>

@@ -76,8 +76,8 @@ export function LegalTabs() {
       </nav>
 
       {/* 03 — Content */}
-      <section className="flex items-start gap-[120px] px-[48px] pb-[140px] pt-[72px]">
-        <nav aria-label="On this page" className="sticky top-[24px] flex w-[300px] shrink-0 flex-col">
+      <section className="flex items-start gap-[clamp(48px,8.333vw,120px)] px-[48px] pb-[140px] pt-[72px]">
+        <nav aria-label="On this page" className="sticky top-[24px] flex w-[clamp(220px,20.83vw,300px)] shrink-0 flex-col">
           <p className="t-label uppercase text-text-secondary">On this page</p>
           <div className="h-[16px]" />
           {doc.sections.map((s, i) => (
@@ -98,7 +98,7 @@ export function LegalTabs() {
           ))}
         </nav>
 
-        <article className="flex w-[760px] shrink-0 flex-col gap-[56px]">
+        <article className="flex min-w-0 max-w-[760px] flex-1 flex-col gap-[56px]">
           <p className="t-label uppercase text-text-secondary">{doc.updated}</p>
           {doc.sections.map((s, i) => (
             <Section key={s.title} n={i + 1} s={s} />

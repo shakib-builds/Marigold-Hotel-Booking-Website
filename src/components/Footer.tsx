@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NewsletterForm } from "@/components/NewsletterForm";
 import { routes } from "@/lib/routes";
 
 /**
@@ -44,24 +45,7 @@ export function Footer() {
           <p className="t-body w-[420px] text-text-secondary">
             Seasonal offers and quiet news from the hotel, a few times a year.
           </p>
-          <form
-            className="flex h-[50px] w-[440px] items-center justify-between border-b border-line-strong pb-[14px] pt-[16px]"
-            action="#"
-          >
-            <label htmlFor="footer-email" className="sr-only">
-              Email address
-            </label>
-            <input
-              id="footer-email"
-              type="email"
-              placeholder="Email address"
-              autoComplete="email"
-              className="t-body w-full bg-transparent text-text placeholder:text-text-secondary focus:outline-none"
-            />
-            <button type="submit" className="t-link link-underline shrink-0 cursor-pointer text-text">
-              Subscribe →
-            </button>
-          </form>
+          <NewsletterForm />
         </div>
 
         <div className="flex items-start gap-[96px]">

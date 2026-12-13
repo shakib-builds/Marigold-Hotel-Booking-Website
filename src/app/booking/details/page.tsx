@@ -65,7 +65,7 @@ export default function DetailsPage() {
 
   return (
     <>
-      <form id="details-form" noValidate onSubmit={submit} className="flex w-[880px] flex-col gap-[48px]">
+      <form id="details-form" noValidate onSubmit={submit} className="flex min-w-0 max-w-[880px] flex-1 flex-col gap-[48px]">
         <div className="flex flex-col gap-[16px]">
           <BackLink href={routes.booking.extras}>Back to extras</BackLink>
           <StepTitle lead="Who’s " accent="staying?" />
@@ -218,7 +218,7 @@ export default function DetailsPage() {
         </div>
       </form>
 
-      <aside className="sticky top-[24px]">
+      <aside className="sticky top-[24px] w-[clamp(320px,27.8vw,400px)] shrink-0">
         <BookingSummary
           booking={booking}
           action={

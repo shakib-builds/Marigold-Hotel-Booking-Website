@@ -132,18 +132,18 @@ export function SectionHeading({ h }: { h: Heading }) {
 
 export function FeatureBlock({ f, imagesFirst = false, className }: { f: Feature; imagesFirst?: boolean; className: string }) {
   const images = (
-    <div className="relative h-[640px] w-[660px] shrink-0">
+    <div className="relative h-[640px] w-[clamp(440px,45.83vw,660px)] shrink-0">
       <div
         className={`absolute top-0 h-[640px] overflow-hidden rounded-[4px] ${
-          !f.inset ? "left-0 w-[660px]" : f.inset.side === "right" ? "left-0 w-[560px]" : "left-[100px] w-[560px]"
+          !f.inset ? "left-0 w-full" : f.inset.side === "right" ? "left-0 w-[84.85%]" : "left-[15.15%] w-[84.85%]"
         }`}
       >
         <Image src={f.image.src} alt={f.image.alt} fill sizes={f.inset ? "560px" : "660px"} className="object-cover" />
       </div>
       {f.inset && (
         <div
-          className={`absolute top-[400px] h-[320px] w-[260px] overflow-hidden rounded-[4px] border-8 border-surface shadow-[0_16px_40px_0_#0000002e] ${
-            f.inset.side === "right" ? "left-[400px]" : "left-0"
+          className={`absolute top-[400px] h-[320px] w-[39.4%] overflow-hidden rounded-[4px] border-8 border-surface shadow-[0_16px_40px_0_#0000002e] ${
+            f.inset.side === "right" ? "left-[60.6%]" : "left-0"
           }`}
         >
           <Image src={f.inset.src} alt={f.inset.alt} fill sizes="260px" className="object-cover" />
@@ -152,7 +152,7 @@ export function FeatureBlock({ f, imagesFirst = false, className }: { f: Feature
     </div>
   );
   return (
-    <section className={`flex items-center gap-[96px] px-[48px] ${className}`}>
+    <section className={`flex items-center gap-[clamp(48px,6.667vw,96px)] px-[48px] ${className}`}>
       {imagesFirst && images}
       <div className="flex min-w-0 flex-1 flex-col items-start gap-[28px]">
         <div className="flex flex-col gap-[20px]">

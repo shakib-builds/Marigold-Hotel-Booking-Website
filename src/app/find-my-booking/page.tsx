@@ -19,8 +19,8 @@ export default function FindMyBookingPage() {
     <div id="top">
       <Nav />
       <section className="flex h-[860px]">
-        <div className="relative h-[860px] w-[720px] shrink-0">
-          <Image src="/images/find-corridor.jpg" alt="A sunlit corridor with plants at Marigold House" fill sizes="720px" className="object-cover" preload />
+        <div className="relative h-[860px] w-1/2 shrink-0">
+          <Image src="/images/find-corridor.jpg" alt="A sunlit corridor with plants at Marigold House" fill sizes="50vw" className="object-cover" preload />
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-[28px] px-[96px] py-[120px]">
           <p className="t-label text-text-secondary">(01) Manage your stay</p>
@@ -37,7 +37,7 @@ export default function FindMyBookingPage() {
       </section>
 
       <section className="flex items-start gap-[64px] px-[48px] py-[140px]">
-        <div className="flex w-[560px] shrink-0 flex-col gap-[20px]">
+        <div className="flex min-w-0 max-w-[560px] flex-1 flex-col gap-[20px]">
           <p className="t-label text-text-secondary">(02) Online, any time</p>
           <h2 className="t-h2 text-text">
             Change plans,
