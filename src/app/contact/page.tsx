@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
@@ -6,7 +7,7 @@ import { EnquiryForm } from "@/components/experience/EnquiryForm";
 import { FeatureBlock, SectionHeading } from "@/components/experience/ExperiencePage";
 import { routes } from "@/lib/routes";
 
-export const metadata: Metadata = { title: "Contact — Marigold House" };
+export const metadata: Metadata = pageMeta("Contact — Marigold House", "Call, write or find your way to Marigold House, Strandvej 12, Helsingør. The front desk answers day and night.", "/images/contact-coastline.jpg");
 
 const reach = [
   { label: "Front desk", value: "+45\u00a049\u00a000\u00a000\u00a000  ·  24 hours", href: "tel:+4549000000" },

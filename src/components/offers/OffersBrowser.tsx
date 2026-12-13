@@ -62,7 +62,19 @@ export function OffersBrowser() {
         </label>
       </div>
 
-      <section aria-label="Offers" className="flex flex-wrap gap-x-[32px] gap-y-[72px] px-[48px] pb-[140px] pt-[24px]">
+      {list.length === 0 && (
+        <section aria-label="Offers" className="px-[48px] pb-[140px] pt-[24px]">
+          <div role="status" className="flex flex-col items-start gap-[16px] rounded-[8px] border border-line px-[40px] py-[56px]">
+            <p className="t-h4 text-text">No offers here right now</p>
+            <p className="t-body text-text-secondary">New offers arrive with each season. Have a look at all of them in the meantime.</p>
+            <button type="button" onClick={() => setFilter("all")} className="t-link link-underline cursor-pointer text-text">
+              Show all offers
+            </button>
+          </div>
+        </section>
+      )}
+
+      <section aria-label="Offers" className={`flex flex-wrap gap-x-[32px] gap-y-[72px] px-[48px] pb-[140px] pt-[24px] ${list.length ? "" : "hidden"}`}>
         {list.map((o, i) => (
           <RoomCard
             key={o.slug}

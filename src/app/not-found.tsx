@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
+import { DidYouMean } from "@/components/DidYouMean";
 import { PageHero } from "@/components/PageSections";
 import { routes } from "@/lib/routes";
 
-export const metadata: Metadata = { title: "Page not found — Marigold House" };
+export const metadata: Metadata = { title: "Page not found — Marigold House", robots: { index: false } };
 
 const next = [
   { title: "Rooms & Suites", text: "Forty-six rooms facing the garden or the strait.", href: routes.rooms },
@@ -38,7 +39,10 @@ export default function NotFound() {
               Where to <em className="text-text-accent">next</em>
             </h2>
           </div>
-          <p className="t-body-l w-[460px] text-text-secondary">Or call the front desk on +45 49 00 00 00 — we answer day and night.</p>
+          <div className="flex w-[460px] flex-col gap-[8px]">
+            <p className="t-body-l text-text-secondary">Or call the front desk on +45 49 00 00 00 — we answer day and night.</p>
+            <DidYouMean />
+          </div>
         </div>
         <div className="flex items-start gap-[32px]">
           {next.map((n) => (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { BookDirect } from "@/components/BookDirect";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Button } from "@/components/Button";
@@ -7,7 +8,7 @@ import { Nav } from "@/components/Nav";
 import { RoomsBrowser } from "@/components/rooms/RoomsBrowser";
 import { routes } from "@/lib/routes";
 
-export const metadata: Metadata = { title: "Rooms & Suites — Marigold House" };
+export const metadata: Metadata = pageMeta("Rooms & Suites — Marigold House", "Forty-six rooms and suites facing the garden or the Øresund strait, breakfast included.", "/images/room-sea-view.jpg");
 
 const search = [
   { label: "Arrival", value: "Fri, 18 Dec" },

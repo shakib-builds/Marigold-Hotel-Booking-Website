@@ -40,7 +40,7 @@ export function Nav({ variant = "light" }: NavProps) {
 
   return (
     <header
-      className={`relative z-40 h-[76px] w-full border-b ${
+      className={`relative z-40 h-[76px] w-full border-b print:hidden ${
         dark ? "border-line-on-dark bg-surface-inverse" : "border-line bg-surface"
       }`}
     >

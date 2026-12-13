@@ -4,6 +4,7 @@ import Image from "@/components/Img";
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { isSoldOut, rateLines } from "@/lib/booking";
+import { Button } from "@/components/Button";
 import { routes } from "@/lib/routes";
 import { usd, type Room } from "@/lib/rooms";
 
@@ -114,7 +115,7 @@ export function StayPlanner({ room }: { room: Room }) {
       {/* Calendar */}
       <div className="flex flex-col gap-[14px] bg-surface-inverse px-[24px] pb-[20px] pt-[24px]">
         <div className="flex items-center justify-between">
-          <p className="flex items-baseline gap-[8px] font-serif text-[30px] leading-[34px] tracking-[-0.5px]">
+          <p className="flex items-baseline gap-[8px] t-h4">
             <span className="text-on-dark">{MONTHS[month.getMonth()]}</span>
             <em className="italic text-on-dark-muted">{month.getFullYear()}</em>
           </p>
@@ -296,15 +297,12 @@ export function StayPlanner({ room }: { room: Room }) {
         </div>
         <div className="flex items-baseline justify-between pt-[6px] text-text">
           <p className="t-name">Total</p>
-          <p className="font-serif text-[30px] leading-[34px] tracking-[-0.5px]">{nights.length ? usd(total) : "—"}</p>
+          <p className="t-h4">{nights.length ? usd(total) : "—"}</p>
         </div>
         {reserveHref ? (
-          <Link
-            href={reserveHref}
-            className="flex w-full items-center justify-center rounded-full bg-action px-[28px] py-[14px] t-button text-on-action hover:opacity-90"
-          >
+          <Button href={reserveHref} className="w-full">
             Reserve these dates
-          </Link>
+          </Button>
         ) : (
           <span className="flex w-full items-center justify-center rounded-full bg-action/40 px-[28px] py-[14px] t-button text-on-action">
             Choose your departure day

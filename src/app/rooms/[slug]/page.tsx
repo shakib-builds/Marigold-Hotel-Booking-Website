@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import Image from "@/components/Img";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -20,7 +21,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const room = getRoom((await params).slug);
-  return { title: room ? `${room.name} — Marigold House` : "Room — Marigold House" };
+  if (!room) return { title: "Room — Marigold House" };
+  return pageMeta(`${room.name} — Marigold House`, `${room.details.replace(/\s+/g, " ")}. From ${usd(room.fromUsd)} a night, breakfast included.`, room.image);
 }
 
 /** Figma "Room Details — Sea View Room — Desktop 1440" (77:132), 1440 × 3738. */

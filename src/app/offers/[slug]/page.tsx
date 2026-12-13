@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -17,7 +18,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const offer = getOffer((await params).slug);
-  return { title: offer ? `${offer.name} — Marigold House` : "Offer — Marigold House" };
+  if (!offer) return { title: "Offer — Marigold House" };
+  return pageMeta(`${offer.name} — Marigold House`, offer.hero.text, offer.image);
 }
 
 /** Figma "Offer — Spa escape — Desktop 1440" (117:549), 1440 × 4532. */

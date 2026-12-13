@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { BookDirect } from "@/components/BookDirect";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
@@ -6,7 +7,7 @@ import { PageHero } from "@/components/PageSections";
 import { OffersBrowser } from "@/components/offers/OffersBrowser";
 import { routes } from "@/lib/routes";
 
-export const metadata: Metadata = { title: "Special offers — Marigold House" };
+export const metadata: Metadata = pageMeta("Special offers — Marigold House", "Seasonal packages at Marigold House: spa escapes, longer stays, winter by the sea and dinner & stay.", "/images/offers-hero.jpg");
 
 /** Figma "Special Offers — Desktop 1440" (116:524), 1440 × 3522. */
 export default function OffersPage() {

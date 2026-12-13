@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BookingHeader, MiniFooter } from "@/components/booking/BookingHeader";
 import { BookingProvider } from "@/components/booking/BookingProvider";
 
-export const metadata: Metadata = { title: "Book your stay — Marigold House" };
+export const metadata: Metadata = { title: "Book your stay — Marigold House", robots: { index: false } };
 
 /** Shared frame of Figma Booking 1–5: header with stepper, body, mini footer. */
 export default function BookingLayout({ children }: { children: React.ReactNode }) {

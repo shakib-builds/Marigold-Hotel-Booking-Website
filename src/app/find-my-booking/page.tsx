@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import Image from "@/components/Img";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { FindBookingForm } from "@/components/booking/FindBookingForm";
 
-export const metadata: Metadata = { title: "Find my booking — Marigold House" };
+export const metadata: Metadata = pageMeta("Find my booking — Marigold House", "See, change or add to your stay at Marigold House with your booking reference.", "/images/find-corridor.jpg");
 
 const canDo = [
   { title: "Change dates or guests", text: "Subject to availability. Prices update before you confirm." },

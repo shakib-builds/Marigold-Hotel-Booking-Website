@@ -291,3 +291,16 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Printing (e.g. the legal pages): plain black text on white, no page minimum width. */
+@media print {
+  html {
+    min-width: 0;
+  }
+  body {
+    color: #000;
+  }
+  .page-in {
+    animation: none;
+  }
+}

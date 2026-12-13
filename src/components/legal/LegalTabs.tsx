@@ -60,7 +60,7 @@ export function LegalTabs() {
       </section>
 
       {/* 02 — Tabs */}
-      <nav aria-label="Legal documents" className="flex items-start gap-[10px] border-b border-line px-[48px] pb-[28px]">
+      <nav aria-label="Legal documents" className="print:hidden flex items-start gap-[10px] border-b border-line px-[48px] pb-[28px]">
         {legalDocs.map((d) => (
           <a
             key={d.id}
@@ -76,8 +76,8 @@ export function LegalTabs() {
       </nav>
 
       {/* 03 — Content */}
-      <section className="flex items-start gap-[clamp(48px,8.333vw,120px)] px-[48px] pb-[140px] pt-[72px]">
-        <nav aria-label="On this page" className="sticky top-[24px] flex w-[clamp(220px,20.83vw,300px)] shrink-0 flex-col">
+      <section className="flex items-start gap-[clamp(48px,8.333vw,120px)] px-[48px] pb-[140px] pt-[72px] print:p-0">
+        <nav aria-label="On this page" className="print:hidden sticky top-[24px] flex w-[clamp(220px,20.83vw,300px)] shrink-0 flex-col">
           <p className="t-label uppercase text-text-secondary">On this page</p>
           <div className="h-[16px]" />
           {doc.sections.map((s, i) => (
@@ -96,14 +96,22 @@ export function LegalTabs() {
               {`${String(i + 1).padStart(2, "0")}   ${s.title}`}
             </a>
           ))}
+          <div className="flex flex-col items-start gap-[12px] pl-[16px] pt-[28px]">
+            <a href="#top" className="t-link link-underline text-text">
+              Back to top ↑
+            </a>
+            <button type="button" onClick={() => window.print()} className="t-link link-underline cursor-pointer text-text">
+              Print this page
+            </button>
+          </div>
         </nav>
 
-        <article className="flex min-w-0 max-w-[760px] flex-1 flex-col gap-[56px]">
+        <article className="flex min-w-0 max-w-[760px] flex-1 flex-col gap-[56px] print:max-w-none print:gap-[28px]">
           <p className="t-label uppercase text-text-secondary">{doc.updated}</p>
           {doc.sections.map((s, i) => (
             <Section key={s.title} n={i + 1} s={s} />
           ))}
-          <div className="flex items-center justify-between rounded-[8px] bg-surface-accent px-[32px] py-[28px]">
+          <div className="flex items-center justify-between rounded-[8px] bg-surface-accent px-[32px] py-[28px] print:hidden">
             <div className="flex flex-col gap-[6px]">
               <p className="whitespace-nowrap font-serif text-[28px] leading-[32px] tracking-[-0.3px] text-text">{doc.questions.title}</p>
               <p className="t-body-s whitespace-pre text-text-secondary">{doc.questions.contact}</p>

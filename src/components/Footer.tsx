@@ -34,7 +34,7 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="flex flex-col gap-[44px] bg-surface-accent px-[48px] pb-[40px] pt-[80px]">
+    <footer className="flex flex-col print:hidden gap-[44px] bg-surface-accent px-[48px] pb-[40px] pt-[80px]">
       <div className="flex items-start justify-between">
         <div className="flex flex-col gap-[20px]">
           <h2 className="t-h3 text-text">

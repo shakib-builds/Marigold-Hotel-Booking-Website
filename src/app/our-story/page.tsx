@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { BookDirect } from "@/components/BookDirect";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
@@ -6,7 +7,7 @@ import { GalleryRow, KeyNumbers, PageHero } from "@/components/PageSections";
 import { FeatureBlock, SectionHeading } from "@/components/experience/ExperiencePage";
 import { routes } from "@/lib/routes";
 
-export const metadata: Metadata = { title: "Our story — Marigold House" };
+export const metadata: Metadata = pageMeta("Our story — Marigold House", "How a seaside house in Helsingør became a quiet hotel on the Øresund.", "/images/story-hero.jpg");
 
 const timeline = [
   { year: "1902", title: "A summer villa on Strandvej", text: "Built for the Holm family, with two verandas and a walled kitchen garden." },

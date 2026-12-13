@@ -36,20 +36,8 @@ export function SectionTitle({ n, children, aside }: { n: string; children: Reac
   );
 }
 
-const outline =
-  "inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-line-strong text-text transition-[color,background-color,transform] duration-200 hover:bg-text hover:text-on-dark active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action";
-
-/** Figma "Button / Outline": large (28×14, Button type) or small (18×9, Caption). */
-export function OutlineButton({
-  size = "lg",
-  href,
-  className = "",
-  ...rest
-}: { size?: "lg" | "sm"; href?: string } & ComponentProps<"button">) {
-  const cls = `${outline} ${size === "lg" ? "px-[28px] py-[14px] t-button" : "px-[18px] py-[9px] t-caption"} ${className}`;
-  if (href) return <Link href={href} className={cls}>{rest.children}</Link>;
-  return <button type="button" className={cls} {...rest} />;
-}
+// OutlineButton lives with the other buttons in components/Button.tsx.
+export { OutlineButton } from "@/components/Button";
 
 /** Field shell: caption label, 56px box (16/26 text, 1px line border, charcoal 1.5px on focus), optional hint. */
 export const boxClass =
