@@ -60,7 +60,7 @@ export function RoomsBrowser() {
 
       <section className="flex flex-col px-[48px] pb-[140px] pt-[24px]">
         <p className="t-caption whitespace-pre text-text-secondary">
-          {`Showing ${shown.length} ${shown.length === 1 ? "room" : "rooms"} for 18–21 Dec  ·  prices per night incl. breakfast`}
+          {`Showing ${shown.length} ${shown.length === 1 ? "room" : "rooms"}  ·  prices per night incl. breakfast`}
         </p>
         <div className="h-[32px]" />
         <div className="flex flex-wrap gap-x-[32px] gap-y-[88px]">
