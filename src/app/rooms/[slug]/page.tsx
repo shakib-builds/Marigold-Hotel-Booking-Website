@@ -62,7 +62,7 @@ async function RoomBody({ params }: { params: Promise<{ slug: string }> }) {
     <>
       <RoomGallery
         name={room.name}
-        images={[room.image, "/images/room-arched-doorway.jpg", "/images/room-stone-bathroom.jpg"]}
+        images={[room.image, "/images/room-arched-doorway-sea.jpg", "/images/room-stone-bathroom-bath.jpg"]}
       />
 
       {/* 03 — Details & Availability (77:173) */}

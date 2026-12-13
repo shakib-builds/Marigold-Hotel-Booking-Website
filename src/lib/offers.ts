@@ -149,7 +149,7 @@ export const offers: Offer[] = [
       images: [
         { src: "/images/confirmed-breakfast.jpg", alt: "Breakfast on the veranda" },
         { src: "/images/intro-sea-from-room.jpg", alt: "The sea seen from a room" },
-        { src: "/images/room-stone-bathroom.jpg", alt: "A stone bathroom" },
+        { src: "/images/room-stone-bathroom-bath.jpg", alt: "A bright bathroom with stone basins and a freestanding bath" },
       ],
     },
     smallPrint: [

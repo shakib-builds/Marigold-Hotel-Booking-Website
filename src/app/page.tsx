@@ -109,7 +109,7 @@ function Intro() {
 const tiles = [
   { title: "Garden Room", link: "View room", href: routes.room("garden-room"), img: "/images/room-garden.jpg", fixed: true },
   { title: "Sea View Room", link: "View room", href: routes.room("sea-view-room"), img: "/images/room-sea-view.jpg", fixed: false },
-  { title: "Terrace Room", link: "View room", href: routes.room("terrace-room"), img: "/images/room-terrace.jpg", fixed: false },
+  { title: "Terrace Room", link: "View room", href: routes.room("terrace-room"), img: "/images/room-terrace-chairs.jpg", fixed: false },
   { title: "Marigold Suite", link: "View suite", href: routes.room("marigold-suite"), img: "/images/room-marigold-suite.jpg", fixed: true, gap: 20 },
 ];
 

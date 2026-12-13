@@ -78,7 +78,7 @@ export const rooms: Room[] = [
     guests: "Up to 2 adults",
     maxAdults: 2,
     details: "34 m²  ·  King bed  ·  Sea-view terrace  ·  Sleeps 2",
-    image: "/images/room-terrace.jpg",
+    image: "/images/room-terrace-chairs.jpg",
   },
   {
     slug: "junior-suite",
@@ -95,7 +95,7 @@ export const rooms: Room[] = [
     guests: "Up to 3 guests",
     maxAdults: 3,
     details: "40 m²  ·  King bed  ·  Lounge corner  ·  Sleeps 3",
-    image: "/images/room-junior-suite.jpg",
+    image: "/images/room-junior-suite-lounge.jpg",
   },
   {
     slug: "marigold-suite",
@@ -129,7 +129,7 @@ export const rooms: Room[] = [
     guests: "Up to 4 guests",
     maxAdults: 4,
     details: "72 m²  ·  Two bedrooms  ·  Rooftop terrace  ·  Sleeps 4",
-    image: "/images/room-cliff-penthouse.jpg",
+    image: "/images/room-cliff-penthouse-balcony.jpg",
   },
 ];
 
