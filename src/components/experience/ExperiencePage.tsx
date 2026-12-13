@@ -117,7 +117,7 @@ export function ExperiencePage({ x }: { x: Experience }) {
   );
 }
 
-function SectionHeading({ h }: { h: Heading }) {
+export function SectionHeading({ h }: { h: Heading }) {
   return (
     <>
       <p className="t-label uppercase text-text-secondary">{h.label}</p>
@@ -130,7 +130,7 @@ function SectionHeading({ h }: { h: Heading }) {
   );
 }
 
-function FeatureBlock({ f, imagesFirst = false, className }: { f: Feature; imagesFirst?: boolean; className: string }) {
+export function FeatureBlock({ f, imagesFirst = false, className }: { f: Feature; imagesFirst?: boolean; className: string }) {
   const images = (
     <div className="relative h-[640px] w-[660px] shrink-0">
       <div

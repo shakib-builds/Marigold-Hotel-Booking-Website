@@ -11,7 +11,7 @@ import type { EnquiryForm as Form, FormField } from "@/lib/experiences";
  */
 export function EnquiryForm({ form }: { form: Form }) {
   const [values, setValues] = useState<Record<string, string>>(() =>
-    Object.fromEntries(form.rows.flat().map((f) => [f.id, f.options?.[f.selected ?? 0] ?? ""])),
+    Object.fromEntries(form.rows.flat().map((f) => [f.id, f.options?.[f.selected ?? 0] ?? f.defaultValue ?? ""])),
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sent, setSent] = useState(false);
@@ -20,7 +20,7 @@ export function EnquiryForm({ form }: { form: Form }) {
     e.preventDefault();
     const next: Record<string, string> = {};
     for (const f of form.rows.flat()) {
-      if (!f.options && !values[f.id]?.trim()) next[f.id] = f.error ?? "Please fill this in.";
+      if (!f.options && !f.optional && !values[f.id]?.trim()) next[f.id] = f.error ?? "Please fill this in.";
     }
     setErrors(next);
     const first = Object.keys(next)[0];
@@ -66,7 +66,7 @@ export function Field({ f, value, error, onChange }: { f: FormField; value: stri
     <div className="flex min-w-0 flex-1 flex-col gap-[6px]">
       <label
         htmlFor={id}
-        className={`relative flex items-center justify-between rounded-[4px] border px-[14px] py-[10px] focus-within:border-line-strong ${
+        className={`relative flex justify-between rounded-[4px] ${f.multiline ? "h-[140px] items-start" : "items-center"} border px-[14px] py-[10px] focus-within:border-line-strong ${
           error ? "border-[#b3261e]" : "border-line"
         }`}
       >
@@ -74,6 +74,15 @@ export function Field({ f, value, error, onChange }: { f: FormField; value: stri
           <span className="t-label uppercase text-text-secondary">{f.label}</span>
           {f.options ? (
             <span className="t-body truncate text-text">{value}</span>
+          ) : f.multiline ? (
+            <textarea
+              id={id}
+              value={value}
+              placeholder={f.placeholder}
+              aria-invalid={!!error}
+              onChange={(e) => onChange(e.target.value)}
+              className="t-body h-[102px] w-full resize-none bg-transparent text-text outline-none placeholder:text-text-secondary"
+            />
           ) : (
             <input
               id={id}

@@ -24,6 +24,9 @@ export type FormField = {
   type?: string;
   autoComplete?: string;
   error?: string;
+  optional?: boolean;
+  defaultValue?: string;
+  multiline?: boolean;
 };
 
 export type EnquiryForm = { title: [string, string]; rows: FormField[][]; submit: string; note: string };
