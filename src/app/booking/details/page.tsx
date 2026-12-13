@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/Img";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useState, type FocusEvent, type FormEvent } from "react";
 import { ButtonAction } from "@/components/Button";
 import { BookingSummary } from "@/components/booking/BookingSummary";
 import { useBooking } from "@/components/booking/BookingProvider";
@@ -38,6 +38,7 @@ export default function DetailsPage() {
   const { booking, update } = useBooking();
   const router = useRouter();
   const [errors, setErrors] = useState<Errors>({});
+  const [busy, setBusy] = useState(false);
   const g = booking.guest;
   const maxGuests = getRoom(booking.room)?.maxAdults ?? 2;
 
@@ -46,26 +47,41 @@ export default function DetailsPage() {
     if (k in errors) setErrors((e) => ({ ...e, [k]: undefined }));
   };
 
-  const submit = (ev: FormEvent) => {
-    ev.preventDefault();
+  const check = () => {
     const e: Errors = {};
     if (!g.firstName.trim()) e.firstName = "Please enter a first name.";
     if (!g.lastName.trim()) e.lastName = "Please enter a last name.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g.email.trim())) e.email = "Please enter a valid email address.";
     if (g.phone.replace(/\D/g, "").length < 6) e.phone = "Please enter a phone number.";
     if (g.forSomeoneElse && !g.bookerName.trim()) e.bookerName = "Please enter your name.";
+    return e;
+  };
+
+  // Check a field when you leave it, but only once something is typed (empty fields wait for Continue).
+  const checkField = (ev: FocusEvent<HTMLFormElement>) => {
+    const t = ev.target as unknown as HTMLInputElement;
+    const k = t.id?.replace(/^f-/, "") as keyof Errors;
+    if (!t.id?.startsWith("f-") || !t.value?.trim()) return;
+    const msg = check()[k];
+    setErrors((e) => ({ ...e, [k]: msg }));
+  };
+
+  const submit = (ev: FormEvent) => {
+    ev.preventDefault();
+    const e = check();
     setErrors(e);
     const first = Object.keys(e)[0];
     if (first) {
       document.getElementById(`f-${first}`)?.focus();
       return;
     }
+    setBusy(true);
     router.push(routes.booking.review);
   };
 
   return (
     <>
-      <form id="details-form" noValidate onSubmit={submit} className="flex min-w-0 max-w-[880px] flex-1 flex-col gap-[48px]">
+      <form id="details-form" noValidate onSubmit={submit} onBlur={checkField} className="flex min-w-0 max-w-[880px] flex-1 flex-col gap-[48px]">
         <div className="flex flex-col gap-[16px]">
           <BackLink href={routes.booking.extras}>Back to extras</BackLink>
           <StepTitle lead="Who’s " accent="staying?" />
@@ -214,7 +230,9 @@ export default function DetailsPage() {
             <Image src="/icons/left-dark.svg" alt="" width={16} height={16} unoptimized />
             Back to extras
           </Link>
-          <ButtonAction type="submit">Continue to payment</ButtonAction>
+          <ButtonAction type="submit" disabled={busy} aria-busy={busy} className="disabled:opacity-70">
+            {busy ? "Saving…" : "Continue to payment"}
+          </ButtonAction>
         </div>
       </form>
 
@@ -222,8 +240,8 @@ export default function DetailsPage() {
         <BookingSummary
           booking={booking}
           action={
-            <ButtonAction type="submit" form="details-form" className="w-full">
-              Continue to payment
+            <ButtonAction type="submit" form="details-form" disabled={busy} aria-busy={busy} className="w-full disabled:opacity-70">
+              {busy ? "Saving…" : "Continue to payment"}
             </ButtonAction>
           }
         />

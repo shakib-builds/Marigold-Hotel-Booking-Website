@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/Img";
 import { useEffect, useState } from "react";
 
 /** Figma "02 — Gallery" (77:161): 864×600 main photo + two stacked 464×292 photos. */

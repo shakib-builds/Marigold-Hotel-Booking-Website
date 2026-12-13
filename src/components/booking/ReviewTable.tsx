@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/Img";
 import Link from "next/link";
 import { chosenExtras, extraSentence, fmtLong, fmtShort, rates, summarise, transportCopy, type Booking } from "@/lib/booking";
 import { routes } from "@/lib/routes";

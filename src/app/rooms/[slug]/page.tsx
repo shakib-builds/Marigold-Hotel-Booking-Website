@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/Img";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { PageSkeleton } from "@/components/PageSkeleton";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
@@ -28,7 +29,7 @@ export default function RoomPage({ params }: { params: Promise<{ slug: string }>
   return (
     <div id="top">
       <Nav />
-      <Suspense fallback={<div className="h-[3135px]" aria-busy="true" />}>
+      <Suspense fallback={<PageSkeleton height={3135} />}>
         <RoomBody params={params} />
       </Suspense>
       <Footer />

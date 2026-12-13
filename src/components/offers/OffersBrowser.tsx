@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/Img";
 import { useState } from "react";
 import { RoomCard } from "@/components/RoomCard";
 import { offerCategories, offers, type OfferCategory } from "@/lib/offers";

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/Img";
 import Link from "next/link";
 import { Button } from "./Button";
 
@@ -42,8 +42,8 @@ export function RoomCard({
 }: RoomCardProps) {
   return (
     <article className="flex flex-col" style={{ width }}>
-      <Link href={href} className="relative block w-full overflow-hidden" style={{ height: imageHeight }}>
-        <Image src={image} alt={name} fill sizes={`${width}px`} loading={eager ? "eager" : "lazy"} className="object-cover" />
+      <Link href={href} className="group relative block w-full overflow-hidden" style={{ height: imageHeight }}>
+        <Image src={image} alt={name} fill sizes={`${width}px`} loading={eager ? "eager" : "lazy"} className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
         <span className="absolute left-[20px] top-[20px] rounded-full bg-surface px-[12px] py-[7px] t-label text-text">
           {tag}
         </span>
@@ -63,8 +63,9 @@ export function RoomCard({
       <div className="h-px w-full bg-line" />
       <div className="h-[20px]" />
       <div className="flex items-center justify-between">
-        <Link href={href} className="t-link link-underline whitespace-pre text-text">
-          {`${viewLabel}  →`}
+        <Link href={href} className="group t-link link-underline whitespace-pre text-text">
+          {`${viewLabel}  `}
+          <span className="inline-block transition-transform duration-200 group-hover:translate-x-[4px]">→</span>
         </Link>
         <Button href={bookHref}>{bookLabel}</Button>
       </div>

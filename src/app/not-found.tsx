@@ -45,7 +45,10 @@ export default function NotFound() {
             <Link key={n.title} href={n.href} className="group flex min-w-0 flex-1 flex-col items-start gap-[10px] border-t border-line pt-[24px]">
               <h3 className="t-h4 text-text">{n.title}</h3>
               <p className="t-body-s text-text-secondary">{n.text}</p>
-              <span className="t-link whitespace-pre text-text group-hover:underline">{"Go there  →"}</span>
+              <span className="t-link whitespace-pre text-text group-hover:underline">
+                {"Go there  "}
+                <span className="inline-block transition-transform duration-200 group-hover:translate-x-[4px]">→</span>
+              </span>
             </Link>
           ))}
         </div>

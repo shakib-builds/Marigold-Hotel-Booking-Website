@@ -86,7 +86,7 @@ export function LegalTabs() {
               href={`#${slug(s.title)}`}
               onClick={(e) => {
                 e.preventDefault();
-                document.getElementById(slug(s.title))?.scrollIntoView({ behavior: "smooth" });
+                document.getElementById(slug(s.title))?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
                 setActive(i);
               }}
               className={`whitespace-pre py-[10px] pl-[16px] text-[15px] leading-[24px] ${

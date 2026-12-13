@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/Img";
 import Link from "next/link";
 import { Breadcrumb } from "./Breadcrumb";
 import { Button } from "./Button";
@@ -91,7 +91,7 @@ export function GalleryRow({
       <div className="flex gap-[16px]">
         {images.map((g, i) => (
           <div key={g.src} className={`relative h-[480px] overflow-hidden rounded-[4px] ${i === 1 ? "w-[640px] shrink-0" : "min-w-0 flex-1"}`}>
-            <Image src={g.src} alt={g.alt} fill sizes={i === 1 ? "640px" : "384px"} className="object-cover" />
+            <Image src={g.src} alt={g.alt} fill sizes={i === 1 ? "640px" : "384px"} className="object-cover transition-transform duration-700 ease-out hover:scale-[1.03]" />
           </div>
         ))}
       </div>

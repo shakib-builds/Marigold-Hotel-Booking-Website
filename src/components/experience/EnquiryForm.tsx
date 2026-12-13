@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/Img";
 import { useState, type FormEvent } from "react";
 import { ButtonAction } from "@/components/Button";
 import type { EnquiryForm as Form, FormField } from "@/lib/experiences";
@@ -16,11 +16,20 @@ export function EnquiryForm({ form }: { form: Form }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sent, setSent] = useState(false);
 
+  const fields = form.rows.flat();
+  const problem = (f: FormField) => {
+    const v = values[f.id]?.trim() ?? "";
+    if (!f.options && !f.optional && !v) return f.error ?? "Please fill this in.";
+    if (f.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "Please enter a valid email address.";
+    return undefined;
+  };
+
   function submit(e: FormEvent) {
     e.preventDefault();
     const next: Record<string, string> = {};
-    for (const f of form.rows.flat()) {
-      if (!f.options && !f.optional && !values[f.id]?.trim()) next[f.id] = f.error ?? "Please fill this in.";
+    for (const f of fields) {
+      const p = problem(f);
+      if (p) next[f.id] = p;
     }
     setErrors(next);
     const first = Object.keys(next)[0];
@@ -35,6 +44,18 @@ export function EnquiryForm({ form }: { form: Form }) {
     <form
       noValidate
       onSubmit={submit}
+      onBlur={(e) => {
+        // Check a field when you leave it, once something is typed.
+        const f = fields.find((x) => `eq-${x.id}` === e.target.id);
+        if (!f || !values[f.id]?.trim()) return;
+        const p = problem(f);
+        setErrors((s) => {
+          const next = { ...s };
+          if (p) next[f.id] = p;
+          else delete next[f.id];
+          return next;
+        });
+      }}
       className="flex w-[560px] shrink-0 flex-col items-start gap-[16px] rounded-[8px] border border-line bg-surface p-[32px] shadow-[0_12px_40px_0_#1c21260f]"
     >
       <h3 className="t-h3 whitespace-nowrap text-text">

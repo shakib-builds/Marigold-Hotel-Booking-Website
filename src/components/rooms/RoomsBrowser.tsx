@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/Img";
 import { useMemo, useState } from "react";
 import { RoomCard } from "@/components/RoomCard";
 import { routes } from "@/lib/routes";

@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/Img";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FocusEvent, type FormEvent } from "react";
 import { ButtonAction } from "@/components/Button";
 import { BookingSummary } from "@/components/booking/BookingSummary";
 import { useBooking } from "@/components/booking/BookingProvider";
@@ -43,8 +43,18 @@ export default function ReviewPage() {
   const [errors, setErrors] = useState<Partial<Record<keyof typeof card | "terms", string>>>({});
   const nameOnCard = card.name || `${booking.guest.firstName} ${booking.guest.lastName}`.trim();
 
-  const submit = (ev: FormEvent) => {
-    ev.preventDefault();
+  const [busy, setBusy] = useState(false);
+
+  // Card details are never saved, so warn before the tab is closed or reloaded with them typed in.
+  const typed = !!(card.number || card.cvc || card.expiry);
+  useEffect(() => {
+    if (!typed || busy) return;
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [typed, busy]);
+
+  const check = () => {
     const e: typeof errors = {};
     const digits = card.number.replace(/\D/g, "");
     if (method === "card") {
@@ -54,12 +64,29 @@ export default function ReviewPage() {
       if (!nameOnCard) e.name = "Please enter the name on the card.";
     }
     if (!agreed) e.terms = "Please agree to the booking terms to continue.";
+    return e;
+  };
+
+  // Check a card field when you leave it, once something is typed.
+  const checkField = (ev: FocusEvent<HTMLFormElement>) => {
+    const t = ev.target as unknown as HTMLInputElement;
+    const k = t.id?.replace(/^f-/, "") as keyof typeof errors;
+    if (!t.id?.startsWith("f-") || !t.value?.trim()) return;
+    const msg = check()[k];
+    setErrors((e) => ({ ...e, [k]: msg }));
+  };
+
+  const submit = (ev: FormEvent) => {
+    ev.preventDefault();
+    const e = check();
+    const digits = card.number.replace(/\D/g, "");
     setErrors(e);
     const first = Object.keys(e)[0];
     if (first) {
       document.getElementById(`f-${first}`)?.focus();
       return;
     }
+    setBusy(true);
     // Only the last four digits are kept, never the card number.
     const confirmed: ConfirmedBooking = {
       ...booking,
@@ -78,7 +105,7 @@ export default function ReviewPage() {
 
   return (
     <>
-      <form id="pay-form" noValidate onSubmit={submit} className="flex min-w-0 max-w-[880px] flex-1 flex-col gap-[48px]">
+      <form id="pay-form" noValidate onSubmit={submit} onBlur={checkField} className="flex min-w-0 max-w-[880px] flex-1 flex-col gap-[48px]">
         <div className="flex flex-col gap-[16px]">
           <BackLink href={routes.booking.details}>Back to your details</BackLink>
           <StepTitle lead="Review & " accent="pay" />
@@ -197,8 +224,8 @@ export default function ReviewPage() {
         </div>
 
         <div className="flex flex-col gap-[14px]">
-          <ButtonAction type="submit" className="w-full whitespace-pre">
-            Confirm and pay  {usd(s.total)}
+          <ButtonAction type="submit" disabled={busy} aria-busy={busy} className="w-full whitespace-pre disabled:opacity-70">
+            {busy ? "Confirming payment…" : `Confirm and pay  ${usd(s.total)}`}
           </ButtonAction>
           <p className="flex items-center justify-center gap-[8px] t-caption text-text-secondary">
             <Image src="/icons/shield.svg" alt="" width={16} height={16} unoptimized />

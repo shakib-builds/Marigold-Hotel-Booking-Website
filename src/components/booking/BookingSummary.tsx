@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/Img";
 import type { ReactNode } from "react";
 import { extraSummaryLabel, fmtShort, rates, summarise, type Booking } from "@/lib/booking";
 import { usd } from "@/lib/rooms";

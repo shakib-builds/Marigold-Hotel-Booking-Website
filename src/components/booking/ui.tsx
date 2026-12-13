@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/Img";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
@@ -37,7 +37,7 @@ export function SectionTitle({ n, children, aside }: { n: string; children: Reac
 }
 
 const outline =
-  "inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-line-strong text-text transition-colors hover:bg-text hover:text-on-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action";
+  "inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-line-strong text-text transition-[color,background-color,transform] duration-200 hover:bg-text hover:text-on-dark active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action";
 
 /** Figma "Button / Outline": large (28×14, Button type) or small (18×9, Caption). */
 export function OutlineButton({

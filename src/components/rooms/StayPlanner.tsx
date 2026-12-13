@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/Img";
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { isSoldOut, rateLines } from "@/lib/booking";
@@ -121,7 +121,7 @@ export function StayPlanner({ room }: { room: Room }) {
           <div className="flex gap-[8px]">
             <button
               type="button"
-              aria-label="Previous month"
+              aria-label={`Previous month, ${MONTHS[(month.getMonth() + 11) % 12]}`}
               disabled={!canPrev}
               onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}
               className={`flex size-[40px] items-center justify-center rounded-full border ${
@@ -132,7 +132,7 @@ export function StayPlanner({ room }: { room: Room }) {
             </button>
             <button
               type="button"
-              aria-label="Next month"
+              aria-label={`Next month, ${MONTHS[(month.getMonth() + 1) % 12]}`}
               onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}
               className="flex size-[40px] cursor-pointer items-center justify-center rounded-full border border-on-dark hover:bg-white/10"
             >
@@ -170,6 +170,7 @@ export function StayPlanner({ room }: { room: Room }) {
                     aria-selected={start || end || inRange}
                     aria-label={`${d.getDate()} ${MONTHS[d.getMonth()]}${booked ? ", fully booked" : showPrice ? `, ${usd(room.fromUsd)}` : ""}`}
                     disabled={past}
+                    title={past ? "Past date" : booked ? "Fully booked, not available" : undefined}
                     onClick={() => pick(d)}
                     className={`relative h-[60px] w-[61px] ${past ? "cursor-default" : booked ? "cursor-not-allowed" : "cursor-pointer"} ${
                       otherMonth && !past ? "opacity-60" : ""
@@ -207,7 +208,10 @@ export function StayPlanner({ room }: { room: Room }) {
             <span className="line-through">24</span>
             <span>Fully booked</span>
           </div>
-          <span>Per night · USD</span>
+          {/* Says what to do next while picking; otherwise the Figma note. */}
+          <span aria-live="polite" className={checkIn && !checkOut ? "text-on-dark" : ""}>
+            {checkIn && !checkOut ? "Now pick your departure day" : !checkIn ? "Pick your arrival day" : "Per night · USD"}
+          </span>
         </div>
       </div>
 

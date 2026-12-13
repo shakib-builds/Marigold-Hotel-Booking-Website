@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { PageSkeleton } from "@/components/PageSkeleton";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { GalleryRow, KeyNumbers, PageHero } from "@/components/PageSections";
@@ -24,7 +25,7 @@ export default function OfferPage({ params }: { params: Promise<{ slug: string }
   return (
     <div id="top">
       <Nav />
-      <Suspense fallback={<div className="h-[3929px]" aria-busy="true" />}>
+      <Suspense fallback={<PageSkeleton height={3929} />}>
         <OfferBody params={params} />
       </Suspense>
       <Footer />
