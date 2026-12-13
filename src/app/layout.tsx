@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${instrumentSerif.variable} ${interTight.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${instrumentSerif.variable} ${interTight.variable}`}>
       <body>{children}</body>
     </html>
   );

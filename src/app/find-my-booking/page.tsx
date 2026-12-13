@@ -1,0 +1,67 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { Footer } from "@/components/Footer";
+import { Nav } from "@/components/Nav";
+import { FindBookingForm } from "@/components/booking/FindBookingForm";
+
+export const metadata: Metadata = { title: "Find my booking — Marigold House" };
+
+const canDo = [
+  { title: "Change dates or guests", text: "Subject to availability. Prices update before you confirm." },
+  { title: "Add extras", text: "Treatments, dinner at The Veranda, late check-out or flowers in the room." },
+  { title: "Update your arrival", text: "Tell us when you’ll arrive and anything we should prepare." },
+  { title: "Cancel for free", text: "Up to 48 hours before arrival, with a full refund to your card." },
+];
+
+/** Figma "Find my booking — Desktop 1440" (114:417), 1440 × 2123. */
+export default function FindMyBookingPage() {
+  return (
+    <div id="top">
+      <Nav />
+      <section className="flex h-[860px]">
+        <div className="relative h-[860px] w-[720px] shrink-0">
+          <Image src="/images/find-corridor.jpg" alt="A sunlit corridor with plants at Marigold House" fill sizes="720px" className="object-cover" preload />
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col gap-[28px] px-[96px] py-[120px]">
+          <p className="t-label text-text-secondary">(01) Manage your stay</p>
+          <h1 className="t-h1 text-text">
+            Find your
+            <br />
+            <em className="text-text-accent">booking</em>
+          </h1>
+          <p className="t-body-l text-text-secondary">
+            Enter your booking reference and the email address you booked with. You can change dates, add extras or update your arrival time.
+          </p>
+          <FindBookingForm />
+        </div>
+      </section>
+
+      <section className="flex items-start gap-[64px] px-[48px] py-[140px]">
+        <div className="flex w-[560px] shrink-0 flex-col gap-[20px]">
+          <p className="t-label text-text-secondary">(02) Online, any time</p>
+          <h2 className="t-h2 text-text">
+            Change plans,
+            <br />
+            <em className="text-text-accent">easily</em>
+          </h2>
+          <p className="t-body-l text-text-secondary">
+            Most changes take a minute. For anything else, our front desk is here around the clock on +45 49 00 00 00.
+          </p>
+        </div>
+        <ul className="flex min-w-0 flex-1 flex-col">
+          {canDo.map((c) => (
+            <li key={c.title} className="flex items-start gap-[16px] border-t border-line py-[22px]">
+              <Image src="/icons/dash.svg" alt="" width={16} height={16} unoptimized className="mt-[3px]" />
+              <div className="flex min-w-0 flex-1 flex-col gap-[4px]">
+                <p className="t-name text-text">{c.title}</p>
+                <p className="t-body-s text-text-secondary">{c.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <Footer />
+    </div>
+  );
+}

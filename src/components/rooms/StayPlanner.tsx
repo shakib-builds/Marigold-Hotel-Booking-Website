@@ -95,7 +95,7 @@ export function StayPlanner({ room }: { room: Room }) {
       : undefined;
 
   return (
-    <aside className="sticky top-[24px] flex w-[480px] shrink-0 flex-col self-start overflow-hidden border border-line bg-surface shadow-[0px_12px_40px_0px_#1c21260f]">
+    <aside id="stay-planner" className="scroll-mt-[24px] sticky top-[24px] flex w-[480px] shrink-0 flex-col self-start overflow-hidden border border-line bg-surface shadow-[0px_12px_40px_0px_#1c21260f]">
       {/* Calendar */}
       <div className="flex flex-col gap-[14px] bg-surface-inverse px-[24px] pb-[20px] pt-[24px]">
         <div className="flex items-center justify-between">
