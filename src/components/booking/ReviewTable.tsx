@@ -14,7 +14,7 @@ export function ReviewTable({ booking, editable, payment }: { booking: Booking; 
       label: "Stay",
       title: `${s.room.name}  ·  ${rate.name}`,
       sub: `${fmtShort(booking.checkIn)} – ${fmtLong(booking.checkOut)}  ·  ${s.nights} ${s.nights === 1 ? "night" : "nights"}  ·  ${booking.guests} ${booking.guests === 1 ? "adult" : "adults"}`,
-      href: routes.booking.room,
+      href: `${routes.room(booking.room)}#stay-planner`,
     },
     {
       label: "Main guest",

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { rateLines } from "@/lib/booking";
+import { isSoldOut, rateLines } from "@/lib/booking";
 import { routes } from "@/lib/routes";
 import { usd, type Room } from "@/lib/rooms";
 
@@ -43,11 +43,18 @@ export function StayPlanner({ room }: { room: Room }) {
   const [guests, setGuests] = useState(Math.min(2, room.maxAdults));
 
   const today = useToday();
+  // Also the nights the booking flow has as sold out for this room.
+  const isUnavailable = (d: Date) => UNAVAILABLE.has(key(d)) || isSoldOut(room.slug, key(d), key(addDays(d, 1)));
 
-  // The Figma sample stay is 18–21 Dec 2026; once that is in the past, start a week from today.
+  // The Figma sample stay is 18–21 Dec 2026. If that is in the past or not free in this
+  // room, pre-select the first free 3-night stay from a week after today instead.
   useEffect(() => {
-    if (!today || !checkIn || checkIn >= today) return;
-    const start = addDays(today, 7);
+    if (!today || !checkIn || !checkOut) return;
+    const free = (from: Date) => [0, 1, 2].every((i) => !isUnavailable(addDays(from, i)));
+    const ok = checkIn >= today && [...Array(3)].every((_, i) => !isUnavailable(addDays(checkIn, i)));
+    if (ok) return;
+    let start = checkIn >= today ? checkIn : addDays(today, 7);
+    for (let i = 0; i < 60 && !free(start); i++) start = addDays(start, 1);
     /* eslint-disable react-hooks/set-state-in-effect */
     setCheckIn(start);
     setCheckOut(addDays(start, 3));
@@ -57,7 +64,6 @@ export function StayPlanner({ room }: { room: Room }) {
   }, [today]);
 
   const isPast = (d: Date) => !!today && d < today;
-  const isUnavailable = (d: Date) => UNAVAILABLE.has(key(d));
 
   // 6 weeks starting on the Monday on/before the 1st, trimmed to the rows we need
   const weeks = useMemo(() => {
@@ -100,7 +106,7 @@ export function StayPlanner({ room }: { room: Room }) {
   const fmt = (d: Date) => `${d.getDate()} ${SHORT_MONTH[d.getMonth()]}`;
   const reserveHref =
     checkIn && checkOut
-      ? `${routes.booking.room}?room=${room.slug}&in=${key(checkIn)}&out=${key(checkOut)}&guests=${guests}`
+      ? `${routes.booking.extras}?room=${room.slug}&in=${key(checkIn)}&out=${key(checkOut)}&guests=${guests}`
       : undefined;
 
   return (
@@ -304,7 +310,7 @@ export function StayPlanner({ room }: { room: Room }) {
           <p className="text-text-secondary">
             {checkIn ? `Free cancellation until ${fmt(addDays(checkIn, -2))}` : "Free cancellation up to 48 hours before arrival"}
           </p>
-          <Link href={routes.booking.room} className="link-underline text-text">
+          <Link href={routes.offers} className="link-underline text-text">
             Have a code?
           </Link>
         </div>

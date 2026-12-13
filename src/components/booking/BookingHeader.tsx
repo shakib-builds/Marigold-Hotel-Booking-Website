@@ -7,14 +7,13 @@ import { Fragment } from "react";
 import { routes } from "@/lib/routes";
 
 const steps = [
-  { label: "Dates & room", href: routes.booking.room },
   { label: "Extras", href: routes.booking.extras },
   { label: "Your details", href: routes.booking.details },
   { label: "Payment", href: routes.booking.review },
   { label: "Confirmation", href: routes.booking.confirmed },
 ];
 
-/** Figma "Booking Header" (103:411): 80px, logo left, 5-step stepper centred, "Secure booking" right. */
+/** Figma "Booking Header" (103:411): 80px, logo left, 4-step stepper (dates and room are chosen on the room page) centred, "Secure booking" right. */
 export function BookingHeader() {
   const pathname = usePathname();
   const current = Math.max(0, steps.findIndex((s) => s.href === pathname));

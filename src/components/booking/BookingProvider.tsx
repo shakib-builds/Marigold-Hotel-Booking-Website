@@ -22,9 +22,10 @@ const BookingContext = createContext<Ctx | null>(null);
 const isIsoDate = (s: string | null): s is string => !!s && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(parseIso(s).getTime());
 
 /**
- * Holds the booking in progress across the five steps. It starts from the Figma sample stay,
+ * Holds the booking in progress across the four steps. It starts from the Figma sample stay,
  * keeps changes in sessionStorage, and takes room, dates and guests from the URL when the
- * guest arrives from a room page (/booking?room=…&in=…&out=…&guests=…).
+ * guest arrives from a room page or an offer (/booking/extras?room=…&in=…&out=…&guests=…).
+ * There is no room step: dates and room are picked on the room page.
  */
 export function BookingProvider({ children }: { children: ReactNode }) {
   const [booking, setBooking] = useState<Booking>(defaultBooking);
@@ -36,7 +37,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
       const saved = sessionStorage.getItem(STORAGE.draft);
       if (saved) next = { ...defaultBooking, ...JSON.parse(saved) };
     } catch {}
-    if (pathname === "/booking") {
+    if (pathname === "/booking/extras" && window.location.search) {
       const q = new URLSearchParams(window.location.search);
       const room = q.get("room");
       const checkIn = q.get("in");

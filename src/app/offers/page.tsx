@@ -21,7 +21,7 @@ export default function OffersPage() {
         title={["Stay a little", "longer"]}
         twoLines
         text="Seasonal packages for slow weekends, spa days and long dinners. Every offer includes breakfast and free late check-out when you book direct."
-        primary={{ label: "Check availability", href: routes.booking.room }}
+        primary={{ label: "Check availability", href: routes.rooms }}
         secondary={{ label: "How offers work", href: "#book-direct" }}
       />
       <OffersBrowser />

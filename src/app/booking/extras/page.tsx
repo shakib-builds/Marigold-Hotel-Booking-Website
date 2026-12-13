@@ -35,7 +35,7 @@ export default function ExtrasPage() {
     <>
       <div className="flex w-[880px] flex-col gap-[40px]">
         <div className="flex flex-col gap-[16px]">
-          <BackLink href={routes.booking.room}>Back to rooms</BackLink>
+          <BackLink href={`${routes.room(booking.room)}#stay-planner`}>Back to room</BackLink>
           <StepTitle lead="Make it " accent="yours" />
           <p className="t-body-l text-text-secondary">
             Add a few things to your stay now, or later from Find my booking. Nothing is charged until you confirm.

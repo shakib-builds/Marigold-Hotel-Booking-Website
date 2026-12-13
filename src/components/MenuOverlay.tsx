@@ -71,7 +71,7 @@ export function MenuOverlay({ onClose }: { onClose: () => void }) {
         <div className="flex h-[76px] w-[520px] items-center justify-end gap-[44px]">
           <p className="t-nav whitespace-pre text-on-dark-muted">{"EN  ·  DA  ·  SV"}</p>
           <Link
-            href={routes.booking.room}
+            href={routes.rooms}
             onClick={onClose}
             className="flex h-[76px] w-[248px] items-center justify-center bg-surface-accent t-nav text-text hover:bg-[#e9dfd9]"
           >

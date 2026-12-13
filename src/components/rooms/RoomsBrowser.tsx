@@ -74,7 +74,7 @@ export function RoomsBrowser() {
               details={r.details}
               image={r.image}
               href={routes.room(r.slug)}
-              bookHref={`${routes.booking.room}?room=${r.slug}`}
+              bookHref={`${routes.room(r.slug)}#stay-planner`}
             />
           ))}
         </div>

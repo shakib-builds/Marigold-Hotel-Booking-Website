@@ -73,7 +73,7 @@ export function Nav({ variant = "light" }: NavProps) {
       </nav>
 
       <Link
-        href={routes.booking.room}
+        href={routes.rooms}
         className="absolute right-0 top-0 flex h-[76px] w-[248px] items-center justify-center bg-surface-accent t-nav text-text hover:bg-[#e9dfd9]"
       >
         Book now

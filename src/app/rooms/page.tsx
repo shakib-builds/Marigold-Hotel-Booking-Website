@@ -48,7 +48,7 @@ export default function RoomsPage() {
             </div>
           ))}
         </div>
-        <Button href={routes.booking.room}>Update search</Button>
+        <Button href={routes.rooms}>Update search</Button>
       </div>
 
       <RoomsBrowser />

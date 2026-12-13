@@ -22,7 +22,7 @@ export function BookDirect({ number = "02" }: { number?: string }) {
             <em className="italic text-accent-on-dark">when you book with us</em>
           </h2>
         </div>
-        <Button href={routes.booking.room}>Check availability</Button>
+        <Button href={routes.rooms}>Check availability</Button>
       </div>
       <div className="flex gap-[32px]">
         {perks.map((p) => (

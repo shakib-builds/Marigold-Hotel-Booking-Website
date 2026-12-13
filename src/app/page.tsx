@@ -333,7 +333,7 @@ function BookingCta() {
         Book direct for our best rate, a late check-out and breakfast on the house.
       </p>
       <div className="relative pt-[32px]">
-        <Button href={routes.booking.room}>Book Now</Button>
+        <Button href={routes.rooms}>Book Now</Button>
       </div>
     </section>
   );

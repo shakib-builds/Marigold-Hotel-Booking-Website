@@ -154,7 +154,7 @@ async function RoomBody({ params }: { params: Promise<{ slug: string }> }) {
               details={r.details}
               image={r.image}
               href={routes.room(r.slug)}
-              bookHref={`${routes.booking.room}?room=${r.slug}`}
+              bookHref={`${routes.room(r.slug)}#stay-planner`}
             />
           ))}
         </div>

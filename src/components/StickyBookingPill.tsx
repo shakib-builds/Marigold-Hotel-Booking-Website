@@ -30,7 +30,7 @@ export function StickyBookingPill({ showAfter = 840 }: { showAfter?: number }) {
     >
       <p className="t-caption whitespace-pre text-text-secondary">{"12–15 Dec  ·  2 guests"}</p>
       <Link
-        href={routes.booking.room}
+        href={routes.rooms}
         className="rounded-[7px] bg-action px-[28px] py-[13px] t-caption text-on-dark hover:opacity-90"
       >
         Check availability
