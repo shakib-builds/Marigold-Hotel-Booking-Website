@@ -26,7 +26,7 @@ export function RoomsBrowser() {
 
   return (
     <>
-      <div className="flex items-center justify-between px-[48px] py-[24px]">
+      <div className="flex items-center justify-between px-[48px] py-[12px]">
         <div className="flex items-start gap-[10px]" role="group" aria-label="Filter rooms">
           {filters.map((f) => {
             const on = f.id === filter;
@@ -46,6 +46,10 @@ export function RoomsBrowser() {
             );
           })}
         </div>
+        <div className="flex items-center gap-[24px]">
+        <p className="t-caption whitespace-pre text-text-secondary">
+          {`${shown.length} ${shown.length === 1 ? "room" : "rooms"}  ·  per night incl. breakfast`}
+        </p>
         <button
           type="button"
           onClick={() => setDesc((d) => !d)}
@@ -56,13 +60,10 @@ export function RoomsBrowser() {
           <span className="t-name text-text">{desc ? "Price, high to low" : "Price, low to high"}</span>
           <Image src="/icons/chevron-down.svg" alt="" width={16} height={16} className={desc ? "rotate-180" : ""} />
         </button>
+        </div>
       </div>
 
-      <section className="flex flex-col px-[48px] pb-[140px] pt-[24px]">
-        <p className="t-caption whitespace-pre text-text-secondary">
-          {`Showing ${shown.length} ${shown.length === 1 ? "room" : "rooms"}  ·  prices per night incl. breakfast`}
-        </p>
-        <div className="h-[32px]" />
+      <section className="flex flex-col px-[48px] pb-[140px] pt-[20px]">
         <div className="flex flex-wrap gap-x-[32px] gap-y-[88px]">
           {shown.map((r, i) => (
             <RoomCard
@@ -75,6 +76,8 @@ export function RoomsBrowser() {
               image={r.image}
               href={routes.room(r.slug)}
               bookHref={`${routes.room(r.slug)}#stay-planner`}
+              // The first row's photos fit the screen below the page heading (320–440px).
+              imageHeight="clamp(320px, calc(100svh - 368px), 440px)"
             />
           ))}
         </div>

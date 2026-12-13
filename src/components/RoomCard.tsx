@@ -13,7 +13,8 @@ export type RoomCardProps = {
   bookHref: string;
   /** Card width; Figma component is 656. */
   width?: number;
-  imageHeight?: number;
+  /** Photo height: a number of px, or any CSS height such as a clamp(). */
+  imageHeight?: number | string;
   /** Load the photo eagerly (cards visible on first paint). */
   eager?: boolean;
   /** Words around the price; offers use "save 15% on 3+ nights". */

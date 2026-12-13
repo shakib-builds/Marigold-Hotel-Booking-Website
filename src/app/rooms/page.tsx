@@ -17,7 +17,7 @@ export default function RoomsPage() {
       <Nav />
 
       {/* 01 — Page Header (76:18) */}
-      <section className="flex flex-col gap-[40px] px-[48px] pb-[56px] pt-[72px]">
+      <section className="flex flex-col gap-[20px] px-[48px] pb-[24px] pt-[32px]">
         <Breadcrumb items={[{ label: "Home", href: routes.home }, { label: "Rooms & Suites" }]} />
         <div className="flex items-end justify-between">
           <h1 className="t-h1 whitespace-nowrap text-text">
