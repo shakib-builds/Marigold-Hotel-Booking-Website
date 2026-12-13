@@ -1,9 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
-import { Breadcrumb } from "@/components/Breadcrumb";
 import { Button } from "@/components/Button";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
+import { GalleryRow, KeyNumbers, PageHero } from "@/components/PageSections";
 import { routes } from "@/lib/routes";
 import type { Experience, Feature, Heading } from "@/lib/experiences";
 import { EnquiryForm } from "./EnquiryForm";
@@ -18,39 +17,17 @@ export function ExperiencePage({ x }: { x: Experience }) {
     <div id="top">
       <Nav />
 
-      {/* 01 — Hero */}
-      <section className="relative h-[720px] overflow-hidden">
-        <Image src={x.hero.image} alt={x.hero.alt} fill sizes="1440px" className="object-cover" preload />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0f0d0a0d] via-[#0f0d0a26] via-40% to-[#0f0d0acc]" />
-        <div className="absolute bottom-[72px] left-[48px] flex flex-col items-start gap-[20px]">
-          <Breadcrumb className="text-on-dark" items={[{ label: "Home", href: routes.home }, { label: x.crumb }]} />
-          <p className="t-label uppercase text-on-dark">{x.hero.label}</p>
-          <h1 className="t-display whitespace-nowrap text-on-dark">
-            {x.hero.title[0]}
-            <em className="text-accent-on-dark">{x.hero.title[1]}</em>
-          </h1>
-          <p className="t-body-l w-[600px] text-on-dark">{x.hero.text}</p>
-          <div className="flex gap-[12px] pt-[12px]">
-            <Button href={x.hero.primary.href}>{x.hero.primary.label}</Button>
-            <Link
-              href={x.hero.secondary.href}
-              className="t-button rounded-full border border-line-on-image px-[28px] py-[14px] text-on-dark transition-colors hover:bg-white/10"
-            >
-              {x.hero.secondary.label}
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 02 — Key numbers */}
-      <section aria-label="At a glance" className="flex border-b border-line p-[48px]">
-        {x.numbers.map((n, i) => (
-          <div key={n.label} className={`flex flex-1 flex-col gap-[8px] ${i ? "border-l border-line pl-[32px]" : ""}`}>
-            <p className="t-h2 whitespace-nowrap text-text">{n.value}</p>
-            <p className="t-caption text-text-secondary">{n.label}</p>
-          </div>
-        ))}
-      </section>
+      <PageHero
+        image={x.hero.image}
+        alt={x.hero.alt}
+        crumbs={[{ label: "Home", href: routes.home }, { label: x.crumb }]}
+        label={x.hero.label}
+        title={x.hero.title}
+        text={x.hero.text}
+        primary={x.hero.primary}
+        secondary={x.hero.secondary}
+      />
+      <KeyNumbers items={x.numbers} />
 
       {/* 03 — Intro */}
       <section className="flex items-start gap-[64px] px-[48px] py-[140px]">
@@ -115,23 +92,7 @@ export function ExperiencePage({ x }: { x: Experience }) {
         </div>
       </section>
 
-      {/* 07 — Gallery */}
-      <section className="flex flex-col gap-[48px] px-[48px] pt-[140px]">
-        <div className="flex flex-col gap-[20px]">
-          <p className="t-label uppercase text-text-secondary">{x.gallery.label}</p>
-          <h2 className="t-h2 text-text">
-            {x.gallery.heading[0]}
-            <em className="text-text-accent">{x.gallery.heading[1]}</em>
-          </h2>
-        </div>
-        <div className="flex gap-[16px]">
-          {x.gallery.images.map((g, i) => (
-            <div key={g.src} className={`relative h-[480px] overflow-hidden rounded-[4px] ${i === 1 ? "w-[640px] shrink-0" : "min-w-0 flex-1"}`}>
-              <Image src={g.src} alt={g.alt} fill sizes={i === 1 ? "640px" : "384px"} className="object-cover" />
-            </div>
-          ))}
-        </div>
-      </section>
+      <GalleryRow label={x.gallery.label} heading={x.gallery.heading} images={x.gallery.images} />
 
       {/* 08 — Plan your visit */}
       <section id="book" className="flex scroll-mt-[24px] items-start gap-[96px] px-[48px] py-[140px]">

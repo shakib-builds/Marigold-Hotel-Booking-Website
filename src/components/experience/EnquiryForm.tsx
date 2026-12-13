@@ -60,7 +60,7 @@ export function EnquiryForm({ form }: { form: Form }) {
   );
 }
 
-function Field({ f, value, error, onChange }: { f: FormField; value: string; error?: string; onChange: (v: string) => void }) {
+export function Field({ f, value, error, onChange }: { f: FormField; value: string; error?: string; onChange: (v: string) => void }) {
   const id = `eq-${f.id}`;
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-[6px]">

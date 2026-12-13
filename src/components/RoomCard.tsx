@@ -16,6 +16,11 @@ export type RoomCardProps = {
   imageHeight?: number;
   /** Load the photo eagerly (cards visible on first paint). */
   eager?: boolean;
+  /** Words around the price; offers use "save 15% on 3+ nights". */
+  priceLead?: string;
+  priceUnit?: string;
+  viewLabel?: string;
+  bookLabel?: string;
 };
 
 /** Figma "Room Card" (74:22): 440px image + tag, title row, details, divider, actions. */
@@ -30,6 +35,10 @@ export function RoomCard({
   width = 656,
   imageHeight = 440,
   eager = false,
+  priceLead = "from",
+  priceUnit = "/ night",
+  viewLabel = "View room",
+  bookLabel = "Check availability",
 }: RoomCardProps) {
   return (
     <article className="flex flex-col" style={{ width }}>
@@ -43,9 +52,9 @@ export function RoomCard({
       <div className="flex items-end justify-between whitespace-nowrap">
         <h3 className="t-quote text-text">{name}</h3>
         <p className="flex items-baseline gap-[6px]">
-          <span className="t-caption text-text-secondary">from</span>
+          <span className="t-caption text-text-secondary">{priceLead}</span>
           <span className="t-name text-text">{price}</span>
-          <span className="t-caption text-text-secondary">/ night</span>
+          <span className="t-caption text-text-secondary">{priceUnit}</span>
         </p>
       </div>
       <div className="h-[10px]" />
@@ -55,9 +64,9 @@ export function RoomCard({
       <div className="h-[20px]" />
       <div className="flex items-center justify-between">
         <Link href={href} className="t-link link-underline whitespace-pre text-text">
-          {"View room  →"}
+          {`${viewLabel}  →`}
         </Link>
-        <Button href={bookHref}>Check availability</Button>
+        <Button href={bookHref}>{bookLabel}</Button>
       </div>
     </article>
   );
