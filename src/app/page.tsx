@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Button } from "@/components/Button";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
-import { StickyBookingPill } from "@/components/StickyBookingPill";
 import { TestimonialCarousel } from "@/components/landing/Testimonials";
 import { routes } from "@/lib/routes";
 
@@ -18,7 +17,6 @@ export default function Home() {
       <Testimonials />
       <BookingCta />
       <Footer />
-      <StickyBookingPill />
     </div>
   );
 }
