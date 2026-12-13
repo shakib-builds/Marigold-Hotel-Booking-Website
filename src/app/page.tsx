@@ -29,7 +29,7 @@ export default function Home() {
 function Hero() {
   return (
     <section className="relative h-[100svh] min-h-[600px] overflow-hidden">
-      <Image src="/images/hero-landing.jpg" alt="Marigold House seen from the pool terrace" fill preload sizes="100vw" className="object-cover" />
+      <Image src="/images/hero-landing.jpg" alt="Marigold House seen from the pool terrace" fill preload sizes="100vw" className="hero-zoom object-cover" />
       <div
         className="absolute inset-0"
         style={{
@@ -41,7 +41,7 @@ function Hero() {
         <Nav variant="dark" />
       </div>
 
-      <div className="absolute inset-x-[48px] bottom-[clamp(96px,16.2svh,136px)] flex flex-col items-center gap-[24px] text-on-dark">
+      <div className="hero-rise absolute inset-x-[48px] bottom-[clamp(96px,16.2svh,136px)] flex flex-col items-center gap-[24px] text-on-dark">
         <div className="flex flex-col items-center gap-[16px]">
           <p className="trim-cap font-serif text-[clamp(96px,19svh,160px)] leading-[1.1]">M</p>
           <div className="flex flex-col items-center gap-[8px]">
@@ -63,7 +63,7 @@ function Hero() {
         className="absolute bottom-[clamp(16px,3.2svh,27px)] left-1/2 flex -translate-x-1/2 flex-col items-center gap-[10px] t-nav text-on-dark"
       >
         Scroll down
-        <Image src="/icons/arrow-down.svg" alt="" width={14} height={18} />
+        <Image src="/icons/arrow-down.svg" alt="" width={14} height={18} className="bob" />
       </a>
     </section>
   );

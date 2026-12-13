@@ -34,9 +34,9 @@ export function PageHero({
 }) {
   return (
     <section className="relative h-[clamp(520px,calc(100svh-76px),720px)] overflow-hidden">
-      <Image src={image} alt={alt} fill sizes="1440px" className="object-cover" preload />
+      <Image src={image} alt={alt} fill sizes="1440px" className="hero-zoom object-cover" preload />
       <div className="absolute inset-0 bg-gradient-to-b from-[#0f0d0a0d] via-[#0f0d0a26] via-40% to-[#0f0d0acc]" />
-      <div className="absolute bottom-[clamp(40px,8svh,72px)] left-[48px] flex flex-col items-start gap-[20px]">
+      <div className="hero-rise absolute bottom-[clamp(40px,8svh,72px)] left-[48px] flex flex-col items-start gap-[20px]">
         <Breadcrumb className="text-on-dark" items={crumbs} />
         <p className="t-label whitespace-pre uppercase text-on-dark">{label}</p>
         <h1 className="t-display whitespace-nowrap text-on-dark">
@@ -64,7 +64,7 @@ export function KeyNumbers({ items }: { items: { value: string; label: string }[
   return (
     <section aria-label="At a glance" className="flex border-b border-line p-[48px]">
       {items.map((n, i) => (
-        <div key={n.label} className={`flex flex-1 flex-col gap-[8px] ${i ? "border-l border-line pl-[32px]" : ""}`}>
+        <div key={n.label} data-reveal className={`flex flex-1 flex-col gap-[8px] ${i ? "border-l border-line pl-[32px]" : ""}`}>
           <p className="t-h2 whitespace-nowrap text-text">{n.value}</p>
           <p className="t-caption text-text-secondary">{n.label}</p>
         </div>
@@ -94,7 +94,7 @@ export function GalleryRow({
       </div>
       <div className="flex gap-[16px]">
         {images.map((g, i) => (
-          <div key={g.src} className={`relative h-[480px] overflow-hidden rounded-[4px] ${i === 1 ? "w-[640px] shrink-0" : "min-w-0 flex-1"}`}>
+          <div key={g.src} data-reveal className={`relative h-[480px] overflow-hidden rounded-[4px] ${i === 1 ? "w-[640px] shrink-0" : "min-w-0 flex-1"}`}>
             <Image src={g.src} alt={g.alt} fill sizes={i === 1 ? "640px" : "384px"} className="object-cover transition-transform duration-700 ease-out hover:scale-[1.03]" />
           </div>
         ))}

@@ -275,6 +275,80 @@ body {
 }
 
 /*
+ * Small motion, all under 0.9s and only on transform/opacity.
+ * - .hero-zoom: hero photos settle from a slight zoom on load.
+ * - .hero-rise > *: hero text rises in, one line after another.
+ * - Scroll reveal: headings (h2), cards (article) and [data-reveal] photos/numbers
+ *   fade up as they scroll into view. Pure CSS (scroll-driven animation), so no
+ *   script and nothing hidden in browsers without support; the hero (first section)
+ *   keeps its own motion.
+ * - .stagger > *: a list's items fade up one after another (Rooms after a filter change).
+ * - .pop: a picked calendar day springs into place.
+ * - .bob: the "Scroll down" arrow drifts gently.
+ */
+.hero-zoom {
+  animation: hero-zoom 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.08);
+  }
+}
+.hero-rise > * {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.hero-rise > :nth-child(1) { animation-delay: 0.15s; }
+.hero-rise > :nth-child(2) { animation-delay: 0.27s; }
+.hero-rise > :nth-child(3) { animation-delay: 0.39s; }
+.hero-rise > :nth-child(4) { animation-delay: 0.51s; }
+.hero-rise > :nth-child(5) { animation-delay: 0.63s; }
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@supports (animation-timeline: view()) {
+  :where(#top > :is(section, div):not(:first-of-type), footer) :where(h2, article:not([data-no-reveal]), [data-reveal]) {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+}
+.stagger > * {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.stagger > :nth-child(2) { animation-delay: 0.08s; }
+.stagger > :nth-child(3) { animation-delay: 0.16s; }
+.stagger > :nth-child(4) { animation-delay: 0.24s; }
+.stagger > :nth-child(n + 5) { animation-delay: 0.32s; }
+.pop {
+  animation: pop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+.fade-in {
+  animation: fade-in 0.3s ease-out backwards;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.bob {
+  animation: bob 2.2s ease-in-out 1.2s infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/*
  * People who turn on "reduce motion" in their system settings get no smooth
  * scrolling, page fades, image zooms or shimmer: changes happen instantly.
  */
@@ -300,7 +374,13 @@ body {
   body {
     color: #000;
   }
-  .page-in {
+  .page-in,
+  .hero-zoom,
+  .hero-rise > *,
+  .stagger > * {
+    animation: none;
+  }
+  :where(#top > :is(section, div):not(:first-of-type), footer) :where(h2, article:not([data-no-reveal]), [data-reveal]) {
     animation: none;
   }
 }

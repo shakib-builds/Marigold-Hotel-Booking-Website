@@ -179,10 +179,12 @@ export function StayPlanner({ room }: { room: Room }) {
                       otherMonth && !past ? "opacity-60" : ""
                     }`}
                   >
-                    {inRange && <span className="absolute inset-x-0 inset-y-[2px] bg-action/20" />}
-                    {start && checkOut && <span className="absolute inset-y-[2px] right-0 w-1/2 bg-action/20" />}
-                    {end && <span className="absolute inset-y-[2px] left-0 w-1/2 bg-action/20" />}
-                    {(start || end) && <span className="absolute inset-y-[2px] left-1/2 aspect-square -translate-x-1/2 rounded-full bg-action" />}
+                    {inRange && <span className="fade-in absolute inset-x-0 inset-y-[2px] bg-action/20" />}
+                    {start && checkOut && <span className="fade-in absolute inset-y-[2px] right-0 w-1/2 bg-action/20" />}
+                    {end && <span className="fade-in absolute inset-y-[2px] left-0 w-1/2 bg-action/20" />}
+                    {(start || end) && <span className="absolute inset-y-[2px] left-1/2 aspect-square -translate-x-1/2">
+                        <span className="pop block size-full rounded-full bg-action" />
+                      </span>}
                     <span className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 flex-col items-center font-medium">
                       <span
                         className={`text-[16px] leading-[18px] ${
@@ -289,7 +291,7 @@ export function StayPlanner({ room }: { room: Room }) {
           <p className="t-h4">{nights.length ? usd(total) : "—"}</p>
         </div>
         {reserveHref ? (
-          <Button href={reserveHref} className="w-full">
+          <Button href={reserveHref} className="pop w-full">
             Reserve these dates
           </Button>
         ) : (

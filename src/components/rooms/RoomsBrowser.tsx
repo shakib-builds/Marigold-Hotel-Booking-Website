@@ -18,6 +18,8 @@ const filters: { id: string; label: string; test: (r: Room) => boolean }[] = [
 export function RoomsBrowser() {
   const [filter, setFilter] = useState("all");
   const [desc, setDesc] = useState(false);
+  // Only animate after the guest changes the list, not on page load.
+  const [touched, setTouched] = useState(false);
 
   const shown = useMemo(() => {
     const f = filters.find((x) => x.id === filter)!;
@@ -36,7 +38,10 @@ export function RoomsBrowser() {
                 key={f.id}
                 type="button"
                 aria-pressed={on}
-                onClick={() => setFilter(f.id)}
+                onClick={() => {
+                  setTouched(true);
+                  setFilter(f.id);
+                }}
                 className={`cursor-pointer whitespace-pre rounded-full px-[18px] py-[10px] t-caption ${
                   on ? "bg-surface-inverse text-on-dark" : "border border-line text-text hover:border-line-strong"
                 }`}
@@ -52,7 +57,10 @@ export function RoomsBrowser() {
         </p>
         <button
           type="button"
-          onClick={() => setDesc((d) => !d)}
+          onClick={() => {
+            setTouched(true);
+            setDesc((d) => !d);
+          }}
           className="flex cursor-pointer items-center gap-[8px]"
           aria-label={`Sort by price, ${desc ? "high to low" : "low to high"}. Click to reverse.`}
         >
@@ -64,7 +72,8 @@ export function RoomsBrowser() {
       </div>
 
       <section className="flex flex-col px-[48px] pb-[140px] pt-[20px]">
-        <div className="flex flex-wrap gap-x-[32px] gap-y-[88px]">
+        {/* Re-mounts on each filter/sort change so the cards fade up one after another. */}
+        <div key={`${filter}-${desc}`} className={`flex flex-wrap gap-x-[32px] gap-y-[88px] ${touched ? "stagger" : ""}`}>
           {shown.map((r, i) => (
             <RoomCard
               key={r.slug}

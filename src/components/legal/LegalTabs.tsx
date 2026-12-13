@@ -106,7 +106,7 @@ export function LegalTabs() {
           </div>
         </nav>
 
-        <article className="flex min-w-0 max-w-[760px] flex-1 flex-col gap-[56px] print:max-w-none print:gap-[28px]">
+        <article data-no-reveal className="flex min-w-0 max-w-[760px] flex-1 flex-col gap-[56px] print:max-w-none print:gap-[28px]">
           <p className="t-label uppercase text-text-secondary">{doc.updated}</p>
           {doc.sections.map((s, i) => (
             <Section key={s.title} n={i + 1} s={s} />
