@@ -113,7 +113,7 @@ export const rates: { id: RateId; name: string; sub: (b: Booking) => string; bad
   { id: "pool-club", name: "Pool Club stay", sub: () => "Breakfast  ·  $60 spa credit  ·  Check-out at 14:00" },
 ];
 
-const BREAKFAST_PER_GUEST_NIGHT = 15;
+export const BREAKFAST_PER_GUEST_NIGHT = 15;
 const POOL_CLUB_PER_NIGHT = 40;
 
 export function rateLines(room: Room, rate: RateId, nights: number, guests: number) {

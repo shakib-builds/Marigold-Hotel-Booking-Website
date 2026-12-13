@@ -1,9 +1,8 @@
 "use client";
 
 import Image from "@/components/Img";
-import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { isSoldOut, rateLines } from "@/lib/booking";
+import { BREAKFAST_PER_GUEST_NIGHT, isSoldOut, rateLines } from "@/lib/booking";
 import { Button } from "@/components/Button";
 import { routes } from "@/lib/routes";
 import { usd, type Room } from "@/lib/rooms";
@@ -39,29 +38,19 @@ function useToday() {
 
 export function StayPlanner({ room }: { room: Room }) {
   const [month, setMonth] = useState(new Date(2026, 11, 1));
-  const [checkIn, setCheckIn] = useState<Date | null>(new Date(2026, 11, 18));
-  const [checkOut, setCheckOut] = useState<Date | null>(new Date(2026, 11, 21));
+  // Nothing is picked until the guest chooses an arrival and a departure day.
+  const [checkIn, setCheckIn] = useState<Date | null>(null);
+  const [checkOut, setCheckOut] = useState<Date | null>(null);
   const [guests, setGuests] = useState(Math.min(2, room.maxAdults));
 
   const today = useToday();
   // Also the nights the booking flow has as sold out for this room.
   const isUnavailable = (d: Date) => UNAVAILABLE.has(key(d)) || isSoldOut(room.slug, key(d), key(addDays(d, 1)));
 
-  // The Figma sample stay is 18–21 Dec 2026. If that is in the past or not free in this
-  // room, pre-select the first free 3-night stay from a week after today instead.
+  // Open on the current month once the browser knows today's date.
   useEffect(() => {
-    if (!today || !checkIn || !checkOut) return;
-    const free = (from: Date) => [0, 1, 2].every((i) => !isUnavailable(addDays(from, i)));
-    const ok = checkIn >= today && [...Array(3)].every((_, i) => !isUnavailable(addDays(checkIn, i)));
-    if (ok) return;
-    let start = checkIn >= today ? checkIn : addDays(today, 7);
-    for (let i = 0; i < 60 && !free(start); i++) start = addDays(start, 1);
-    /* eslint-disable react-hooks/set-state-in-effect */
-    setCheckIn(start);
-    setCheckOut(addDays(start, 3));
-    setMonth(new Date(start.getFullYear(), start.getMonth(), 1));
-    /* eslint-enable react-hooks/set-state-in-effect */
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (today) setMonth(new Date(today.getFullYear(), today.getMonth(), 1));
   }, [today]);
 
   const isPast = (d: Date) => !!today && d < today;
@@ -102,6 +91,13 @@ export function StayPlanner({ room }: { room: Room }) {
   // Same lines and total as booking step 1, "Breakfast included" rate.
   const lines = nights.length ? rateLines(room, "breakfast", nights.length, guests) : [];
   const total = lines.reduce((s, l) => s + l.amount, 0);
+  // Always two rows, so the card keeps the same height before and after dates are picked.
+  const rows = lines.length
+    ? lines.map((l) => ({ label: l.label, amount: usd(l.amount) }))
+    : [
+        { label: `${room.name}  ·  per night`, amount: usd(room.fromUsd) },
+        { label: `Breakfast for ${guests}`, amount: `${usd(BREAKFAST_PER_GUEST_NIGHT * guests)} / night` },
+      ];
 
   const canPrev = !today || month > new Date(today.getFullYear(), today.getMonth(), 1);
   const fmt = (d: Date) => `${d.getDate()} ${SHORT_MONTH[d.getMonth()]}`;
@@ -111,9 +107,15 @@ export function StayPlanner({ room }: { room: Room }) {
       : undefined;
 
   return (
-    <aside id="stay-planner" className="scroll-mt-[24px] sticky top-[24px] flex w-[480px] shrink-0 flex-col self-start overflow-hidden border border-line bg-surface shadow-[0px_12px_40px_0px_#1c21260f]">
+    <aside
+      id="stay-planner"
+      // The whole card fits in the window: calendar rows shrink with the window height
+      // (32–60px). On very short windows the card scrolls inside itself instead of being cut off.
+      style={{ "--cell": "clamp(32px, calc((100dvh - 524px) / 6), 60px)" } as React.CSSProperties}
+      className="sticky top-[16px] flex max-h-[calc(100dvh-32px)] w-[480px] shrink-0 scroll-mt-[16px] flex-col self-start overflow-y-auto overscroll-contain border border-line bg-surface shadow-[0px_12px_40px_0px_#1c21260f]"
+    >
       {/* Calendar */}
-      <div className="flex flex-col gap-[14px] bg-surface-inverse px-[24px] pb-[20px] pt-[24px]">
+      <div className="flex flex-col gap-[10px] bg-surface-inverse px-[24px] pb-[16px] pt-[20px]">
         <div className="flex items-center justify-between">
           <p className="flex items-baseline gap-[8px] t-h4">
             <span className="text-on-dark">{MONTHS[month.getMonth()]}</span>
@@ -125,7 +127,7 @@ export function StayPlanner({ room }: { room: Room }) {
               aria-label={`Previous month, ${MONTHS[(month.getMonth() + 11) % 12]}`}
               disabled={!canPrev}
               onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}
-              className={`flex size-[40px] items-center justify-center rounded-full border ${
+              className={`flex size-[36px] items-center justify-center rounded-full border ${
                 canPrev ? "cursor-pointer border-on-dark" : "border-[#ffffff26]"
               }`}
             >
@@ -135,7 +137,7 @@ export function StayPlanner({ room }: { room: Room }) {
               type="button"
               aria-label={`Next month, ${MONTHS[(month.getMonth() + 1) % 12]}`}
               onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}
-              className="flex size-[40px] cursor-pointer items-center justify-center rounded-full border border-on-dark hover:bg-white/10"
+              className="flex size-[36px] cursor-pointer items-center justify-center rounded-full border border-on-dark hover:bg-white/10"
             >
               <Image src="/icons/cal-next.svg" alt="" width={20} height={20} />
             </button>
@@ -151,7 +153,7 @@ export function StayPlanner({ room }: { room: Room }) {
         </div>
         <div className="h-px w-full bg-[#ffffff26]" />
 
-        <div className="flex flex-col gap-[4px]" role="grid" aria-label={`${MONTHS[month.getMonth()]} ${month.getFullYear()}`}>
+        <div className="flex flex-col gap-[2px]" role="grid" aria-label={`${MONTHS[month.getMonth()]} ${month.getFullYear()}`}>
           {weeks.map((row, w) => (
             <div key={w} className="flex" role="row">
               {row.map((d) => {
@@ -173,24 +175,24 @@ export function StayPlanner({ room }: { room: Room }) {
                     disabled={past}
                     title={past ? "Past date" : booked ? "Fully booked, not available" : undefined}
                     onClick={() => pick(d)}
-                    className={`relative h-[60px] w-[61px] ${past ? "cursor-default" : booked ? "cursor-not-allowed" : "cursor-pointer"} ${
+                    className={`relative h-[var(--cell)] w-[61px] ${past ? "cursor-default" : booked ? "cursor-not-allowed" : "cursor-pointer"} ${
                       otherMonth && !past ? "opacity-60" : ""
                     }`}
                   >
-                    {inRange && <span className="absolute inset-x-0 top-[4px] h-[52px] bg-action/20" />}
-                    {start && checkOut && <span className="absolute right-0 top-[4px] h-[52px] w-[30.5px] bg-action/20" />}
-                    {end && <span className="absolute left-0 top-[4px] h-[52px] w-[30.5px] bg-action/20" />}
-                    {(start || end) && <span className="absolute left-[4.5px] top-[4px] size-[52px] rounded-full bg-action" />}
+                    {inRange && <span className="absolute inset-x-0 inset-y-[2px] bg-action/20" />}
+                    {start && checkOut && <span className="absolute inset-y-[2px] right-0 w-1/2 bg-action/20" />}
+                    {end && <span className="absolute inset-y-[2px] left-0 w-1/2 bg-action/20" />}
+                    {(start || end) && <span className="absolute inset-y-[2px] left-1/2 aspect-square -translate-x-1/2 rounded-full bg-action" />}
                     <span className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 flex-col items-center font-medium">
                       <span
-                        className={`text-[16px] leading-[22px] ${
+                        className={`text-[16px] leading-[18px] ${
                           past ? "text-grey-600" : booked ? "text-on-dark-muted line-through" : "text-on-dark"
                         }`}
                       >
                         {d.getDate()}
                       </span>
                       {showPrice && (
-                        <span className={`text-[12px] leading-[16px] tracking-[0.24px] ${start || end ? "text-on-dark" : "text-on-dark-muted"}`}>
+                        <span className={`text-[12px] leading-[13px] tracking-[0.24px] ${start || end ? "text-on-dark" : "text-on-dark-muted"}`}>
                           {usd(room.fromUsd)}
                         </span>
                       )}
@@ -202,7 +204,7 @@ export function StayPlanner({ room }: { room: Room }) {
           ))}
         </div>
 
-        <div className="flex items-center justify-between pt-[6px] t-caption text-on-dark-muted">
+        <div className="flex items-center justify-between pt-[4px] t-caption text-on-dark-muted">
           <div className="flex items-center gap-[16px]">
             <Image src="/icons/dot-olive.svg" alt="" width={10} height={10} />
             <span>Your stay</span>
@@ -216,35 +218,27 @@ export function StayPlanner({ room }: { room: Room }) {
         </div>
       </div>
 
-      {/* Stay summary (80:330) */}
-      <div className="flex flex-col gap-[12px] border-t border-black px-[28px] py-[20px]">
-        <div className="flex items-center justify-between">
-          <p className="t-label text-text-secondary">Your stay</p>
-          <span className="rounded-full bg-action px-[12px] py-[5px] t-label text-on-action">
-            {nights.length ? `${nights.length} ${nights.length === 1 ? "night" : "nights"}` : "Pick dates"}
-          </span>
+      {/* Stay summary (80:330), compact: arrive → leave on one row */}
+      <div className="flex items-end gap-[16px] border-t border-black px-[24px] py-[14px]">
+        <div className="flex min-w-px flex-1 flex-col">
+          <p className="t-label text-text-secondary">Arrive</p>
+          <p className="t-h4 whitespace-nowrap text-text">{checkIn ? fmt(checkIn) : "—"}</p>
+          <p className="t-caption whitespace-pre text-text-secondary">
+            {checkIn ? `${DAY_NAMES[checkIn.getDay()]}  ·  from 15:00` : "Pick a day"}
+          </p>
         </div>
-        <div className="flex items-center gap-[16px]">
-          <div className="flex min-w-px flex-1 flex-col gap-[2px]">
-            <p className="t-label text-text-secondary">Arrive</p>
-            <p className="t-quote text-text">{checkIn ? fmt(checkIn) : "—"}</p>
-            <p className="t-caption whitespace-pre text-text-secondary">
-              {checkIn ? `${DAY_NAMES[checkIn.getDay()]}  ·  from 15:00` : "Choose a day"}
-            </p>
-          </div>
-          <Image src="/icons/arrow-long.svg" alt="" width={40} height={12} />
-          <div className="flex min-w-px flex-1 flex-col items-end gap-[2px]">
-            <p className="t-label text-text-secondary">Leave</p>
-            <p className="t-quote text-text">{checkOut ? fmt(checkOut) : "—"}</p>
-            <p className="t-caption whitespace-pre text-text-secondary">
-              {checkOut ? `${DAY_NAMES[checkOut.getDay()]}  ·  by 11:00` : "Choose a day"}
-            </p>
-          </div>
+        <Image src="/icons/arrow-long.svg" alt="" width={40} height={12} className="mb-[30px]" />
+        <div className="flex min-w-px flex-1 flex-col items-end">
+          <p className="t-label text-text-secondary">Leave</p>
+          <p className="t-h4 whitespace-nowrap text-text">{checkOut ? fmt(checkOut) : "—"}</p>
+          <p className="t-caption whitespace-pre text-text-secondary">
+            {checkOut ? `${DAY_NAMES[checkOut.getDay()]}  ·  by 11:00` : "Pick a day"}
+          </p>
         </div>
       </div>
 
       {/* Summary & Book (80:688) */}
-      <div className="flex flex-col gap-[14px] border-t border-line px-[24px] pb-[24px] pt-[20px]">
+      <div className="flex flex-col gap-[10px] border-t border-line px-[24px] pb-[16px] pt-[14px]">
         <div className="flex items-center justify-between">
           <div className="flex flex-col">
             <p className="t-body-s text-text">Guests</p>
@@ -279,24 +273,19 @@ export function StayPlanner({ room }: { room: Room }) {
           </div>
         </div>
         <div className="h-px w-full bg-line" />
-        {lines.map((l) => (
+        {rows.map((l) => (
           <div key={l.label} className="flex items-start justify-between t-body-s">
             <p className="whitespace-pre text-text-secondary">{l.label}</p>
-            <p className="text-text">{usd(l.amount)}</p>
+            <p className="text-text">{l.amount}</p>
           </div>
         ))}
-        {!lines.length && (
-          <div className="flex items-start justify-between t-body-s">
-            <p className="text-text-secondary">{`Breakfast for ${guests}`}</p>
-            <p className="text-text-accent">Included</p>
+        <div className="flex items-end justify-between text-text">
+          <div className="flex flex-col">
+            <p className="t-name">{nights.length ? `Total · ${nights.length} ${nights.length === 1 ? "night" : "nights"}` : "Total"}</p>
+            <p className="t-caption text-text-secondary">
+              {checkIn ? `Taxes included  ·  free cancellation until ${fmt(addDays(checkIn, -2))}` : "Taxes included  ·  free cancellation up to 48 h before"}
+            </p>
           </div>
-        )}
-        <div className="flex items-start justify-between t-body-s">
-          <p className="text-text-secondary">Taxes and fees</p>
-          <p className="text-text-accent">Included</p>
-        </div>
-        <div className="flex items-baseline justify-between pt-[6px] text-text">
-          <p className="t-name">Total</p>
           <p className="t-h4">{nights.length ? usd(total) : "—"}</p>
         </div>
         {reserveHref ? (
@@ -305,17 +294,9 @@ export function StayPlanner({ room }: { room: Room }) {
           </Button>
         ) : (
           <span className="flex w-full items-center justify-center rounded-full bg-action/40 px-[28px] py-[14px] t-button text-on-action">
-            Choose your departure day
+            {checkIn ? "Choose your departure day" : "Choose your arrival day"}
           </span>
         )}
-        <div className="flex items-center justify-between t-caption">
-          <p className="text-text-secondary">
-            {checkIn ? `Free cancellation until ${fmt(addDays(checkIn, -2))}` : "Free cancellation up to 48 hours before arrival"}
-          </p>
-          <Link href={routes.offers} className="link-underline text-text">
-            Have a code?
-          </Link>
-        </div>
       </div>
     </aside>
   );
