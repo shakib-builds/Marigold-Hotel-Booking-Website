@@ -14,6 +14,8 @@ export type RoomCardProps = {
   /** Card width; Figma component is 656. */
   width?: number;
   imageHeight?: number;
+  /** Load the photo eagerly (cards visible on first paint). */
+  eager?: boolean;
 };
 
 /** Figma "Room Card" (74:22): 440px image + tag, title row, details, divider, actions. */
@@ -27,11 +29,12 @@ export function RoomCard({
   bookHref,
   width = 656,
   imageHeight = 440,
+  eager = false,
 }: RoomCardProps) {
   return (
     <article className="flex flex-col" style={{ width }}>
       <Link href={href} className="relative block w-full overflow-hidden" style={{ height: imageHeight }}>
-        <Image src={image} alt={name} fill sizes={`${width}px`} className="object-cover" />
+        <Image src={image} alt={name} fill sizes={`${width}px`} loading={eager ? "eager" : "lazy"} className="object-cover" />
         <span className="absolute left-[20px] top-[20px] rounded-full bg-surface px-[12px] py-[7px] t-label text-text">
           {tag}
         </span>
