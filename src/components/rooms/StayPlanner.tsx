@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { rateLines } from "@/lib/booking";
 import { routes } from "@/lib/routes";
 import { usd, type Room } from "@/lib/rooms";
 
@@ -10,28 +11,29 @@ import { usd, type Room } from "@/lib/rooms";
  * Figma "Stay Planner (availability)" (80:329): month calendar with nightly
  * prices, stay summary and price breakdown. Fully interactive:
  * click an arrival day, then a departure day.
+ *
+ * Prices come from the booking flow (rateLines, "Breakfast included" rate), so the
+ * total here is the same as step 1 of booking for the same dates and guests.
  */
 
-// The Figma frame is drawn on 10 Dec 2026 (days before it are "past").
-const TODAY = new Date(2026, 11, 10);
 const UNAVAILABLE = new Set(["2026-12-12", "2026-12-24", "2026-12-31", "2027-01-09", "2027-01-23"]);
-const HOLIDAY = new Set(["2026-12-25", "2026-12-26", "2027-01-01"]);
-const FESTIVE = new Set(["2026-12-22", "2026-12-23", "2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30"]);
 
 const key = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 const sameDay = (a: Date | null, b: Date | null) => !!a && !!b && key(a) === key(b);
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-const SHORT_DAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const SHORT_MONTH = MONTHS.map((m) => m.slice(0, 3));
 
-/** Nightly rate, scaled from the Figma Sea View pattern ($294 base). */
-function nightly(room: Room, d: Date) {
-  const k = key(d);
-  const f = HOLIDAY.has(k) ? 430 / 294 : FESTIVE.has(k) ? 354 / 294 : d.getDay() === 5 || d.getDay() === 6 ? 369 / 294 : 1;
-  return Math.round(room.fromUsd * f);
+/**
+ * Today's date, read in the browser only: the page is prerendered, so the server
+ * render has no "today" (null) and nothing is greyed out until the page loads.
+ */
+const noop = () => () => {};
+function useToday() {
+  const k = useSyncExternalStore(noop, () => key(new Date()), () => null);
+  return useMemo(() => (k ? new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10)) : null), [k]);
 }
 
 export function StayPlanner({ room }: { room: Room }) {
@@ -40,7 +42,21 @@ export function StayPlanner({ room }: { room: Room }) {
   const [checkOut, setCheckOut] = useState<Date | null>(new Date(2026, 11, 21));
   const [guests, setGuests] = useState(Math.min(2, room.maxAdults));
 
-  const isPast = (d: Date) => d < TODAY;
+  const today = useToday();
+
+  // The Figma sample stay is 18–21 Dec 2026; once that is in the past, start a week from today.
+  useEffect(() => {
+    if (!today || !checkIn || checkIn >= today) return;
+    const start = addDays(today, 7);
+    /* eslint-disable react-hooks/set-state-in-effect */
+    setCheckIn(start);
+    setCheckOut(addDays(start, 3));
+    setMonth(new Date(start.getFullYear(), start.getMonth(), 1));
+    /* eslint-enable react-hooks/set-state-in-effect */
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [today]);
+
+  const isPast = (d: Date) => !!today && d < today;
   const isUnavailable = (d: Date) => UNAVAILABLE.has(key(d));
 
   // 6 weeks starting on the Monday on/before the 1st, trimmed to the rows we need
@@ -76,18 +92,11 @@ export function StayPlanner({ room }: { room: Room }) {
     return out;
   }, [checkIn, checkOut]);
 
-  // group nights by rate for the breakdown: "$369 × 2 nights (Fri, Sat)"
-  const lines = useMemo(() => {
-    const groups = new Map<number, Date[]>();
-    nights.forEach((n) => {
-      const p = nightly(room, n);
-      groups.set(p, [...(groups.get(p) ?? []), n]);
-    });
-    return [...groups.entries()].sort((a, b) => b[0] - a[0]);
-  }, [nights, room]);
-  const total = nights.reduce((s, n) => s + nightly(room, n), 0);
+  // Same lines and total as booking step 1, "Breakfast included" rate.
+  const lines = nights.length ? rateLines(room, "breakfast", nights.length, guests) : [];
+  const total = lines.reduce((s, l) => s + l.amount, 0);
 
-  const canPrev = month > new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
+  const canPrev = !today || month > new Date(today.getFullYear(), today.getMonth(), 1);
   const fmt = (d: Date) => `${d.getDate()} ${SHORT_MONTH[d.getMonth()]}`;
   const reserveHref =
     checkIn && checkOut
@@ -153,7 +162,7 @@ export function StayPlanner({ room }: { room: Room }) {
                     type="button"
                     role="gridcell"
                     aria-selected={start || end || inRange}
-                    aria-label={`${d.getDate()} ${MONTHS[d.getMonth()]}${booked ? ", fully booked" : showPrice ? `, ${usd(nightly(room, d))}` : ""}`}
+                    aria-label={`${d.getDate()} ${MONTHS[d.getMonth()]}${booked ? ", fully booked" : showPrice ? `, ${usd(room.fromUsd)}` : ""}`}
                     disabled={past}
                     onClick={() => pick(d)}
                     className={`relative h-[60px] w-[61px] ${past ? "cursor-default" : booked ? "cursor-not-allowed" : "cursor-pointer"} ${
@@ -174,7 +183,7 @@ export function StayPlanner({ room }: { room: Room }) {
                       </span>
                       {showPrice && (
                         <span className={`text-[12px] leading-[16px] tracking-[0.24px] ${start || end ? "text-on-dark" : "text-on-dark-muted"}`}>
-                          {usd(nightly(room, d))}
+                          {usd(room.fromUsd)}
                         </span>
                       )}
                     </span>
@@ -259,16 +268,20 @@ export function StayPlanner({ room }: { room: Room }) {
           </div>
         </div>
         <div className="h-px w-full bg-line" />
-        {lines.map(([price, ds]) => (
-          <div key={price} className="flex items-start justify-between t-body-s">
-            <p className="whitespace-pre text-text-secondary">
-              {`${usd(price)} × ${ds.length} ${ds.length === 1 ? "night" : "nights"}  (${ds.map((d) => SHORT_DAY[d.getDay()]).join(", ")})`}
-            </p>
-            <p className="text-text">{usd(price * ds.length)}</p>
+        {lines.map((l) => (
+          <div key={l.label} className="flex items-start justify-between t-body-s">
+            <p className="whitespace-pre text-text-secondary">{l.label}</p>
+            <p className="text-text">{usd(l.amount)}</p>
           </div>
         ))}
+        {!lines.length && (
+          <div className="flex items-start justify-between t-body-s">
+            <p className="text-text-secondary">{`Breakfast for ${guests}`}</p>
+            <p className="text-text-accent">Included</p>
+          </div>
+        )}
         <div className="flex items-start justify-between t-body-s">
-          <p className="text-text-secondary">{`Breakfast for ${guests}`}</p>
+          <p className="text-text-secondary">Taxes and fees</p>
           <p className="text-text-accent">Included</p>
         </div>
         <div className="flex items-baseline justify-between pt-[6px] text-text">
