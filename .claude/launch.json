@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "marigold",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "export PATH=\"$HOME/.local/opt/bin:$PATH\"; npm run dev -- --port 3010"],
+      "port": 3010
+    }
+  ]
+}

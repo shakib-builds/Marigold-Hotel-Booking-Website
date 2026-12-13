@@ -1,0 +1,61 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Button } from "./Button";
+
+export type RoomCardProps = {
+  name: string;
+  tag: string;
+  /** Formatted price, e.g. "$280". */
+  price: string;
+  details: string;
+  image: string;
+  href: string;
+  bookHref: string;
+  /** Card width; Figma component is 656. */
+  width?: number;
+  imageHeight?: number;
+};
+
+/** Figma "Room Card" (74:22): 440px image + tag, title row, details, divider, actions. */
+export function RoomCard({
+  name,
+  tag,
+  price,
+  details,
+  image,
+  href,
+  bookHref,
+  width = 656,
+  imageHeight = 440,
+}: RoomCardProps) {
+  return (
+    <article className="flex flex-col" style={{ width }}>
+      <Link href={href} className="relative block w-full overflow-hidden" style={{ height: imageHeight }}>
+        <Image src={image} alt={name} fill sizes={`${width}px`} className="object-cover" />
+        <span className="absolute left-[20px] top-[20px] rounded-full bg-surface px-[12px] py-[7px] t-label text-text">
+          {tag}
+        </span>
+      </Link>
+      <div className="h-[28px]" />
+      <div className="flex items-end justify-between whitespace-nowrap">
+        <h3 className="t-quote text-text">{name}</h3>
+        <p className="flex items-baseline gap-[6px]">
+          <span className="t-caption text-text-secondary">from</span>
+          <span className="t-name text-text">{price}</span>
+          <span className="t-caption text-text-secondary">/ night</span>
+        </p>
+      </div>
+      <div className="h-[10px]" />
+      <p className="t-caption whitespace-pre text-text-secondary">{details}</p>
+      <div className="h-[24px]" />
+      <div className="h-px w-full bg-line" />
+      <div className="h-[20px]" />
+      <div className="flex items-center justify-between">
+        <Link href={href} className="t-link link-underline whitespace-pre text-text">
+          {"View room  →"}
+        </Link>
+        <Button href={bookHref}>Check availability</Button>
+      </div>
+    </article>
+  );
+}
